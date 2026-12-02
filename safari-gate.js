@@ -158,14 +158,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.8H22l-5.5 4.2 2.1 6.8L12 16.8 5.4 19.8l2.1-6.8L2 8.8h7.6L12 2z"/></svg>
         </div>
         <h2 class="safari-gate__title" id="safari-gate-title" data-i18n="safari.title"></h2>
-        <p class="safari-gate__body" data-i18n="safari.body"></p>
         <ul class="safari-gate__points">
           <li data-i18n="safari.point1"></li>
-          <li data-i18n="safari.point2"></li>
           <li data-i18n="safari.point3"></li>
         </ul>
-        <p class="safari-gate__help" data-i18n="safari.help"></p>
-        <p class="safari-gate__note" data-i18n="safari.note"></p>
         <button type="button" class="safari-gate__btn" id="safari-gate-btn" data-i18n="safari.btn"></button>
       </div>
     `;
