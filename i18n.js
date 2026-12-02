@@ -315,15 +315,26 @@
     // Drop old float / sheet UIs if any leftover in SPA / cached DOM
     document
       .querySelectorAll(
-        ".lang-switcher--float, .lang-switcher__sheet, [data-lang-menu], [data-lang-btn]"
+        ".lang-switcher--float, .lang-switcher__sheet, [data-lang-menu], [data-lang-btn], [data-lang-quick-bar], .lang-quick"
       )
       .forEach((el) => el.remove());
+
+    // Enter splash: no language picker — IP decides language for the whole site.
+    if (document.body?.classList.contains("enter-body")) {
+      document
+        .querySelectorAll("[data-lang-switcher], .lang-switcher--dock")
+        .forEach((el) => el.remove());
+      return null;
+    }
 
     let wrap = document.querySelector("[data-lang-switcher]");
     if (wrap) {
       syncSwitcherLabel();
       return wrap;
     }
+
+    const headerInner = document.querySelector(".site-header__inner");
+    if (!headerInner) return null;
 
     wrap = document.createElement("div");
     wrap.className = "lang-switcher lang-switcher--header";
@@ -356,21 +367,9 @@
     wrap.appendChild(label);
     wrap.appendChild(select);
 
-    const headerInner = document.querySelector(".site-header__inner");
-    if (headerInner) {
-      const toggle = headerInner.querySelector("[data-nav-toggle]");
-      if (toggle) headerInner.insertBefore(wrap, toggle);
-      else headerInner.appendChild(wrap);
-    } else {
-      // Enter splash: big dock at bottom, not overlapping ENTER
-      wrap.className = "lang-switcher lang-switcher--dock";
-      document.body.appendChild(wrap);
-    }
-
-    // Remove leftover quick-language chips if any
-    document
-      .querySelectorAll("[data-lang-quick-bar], .lang-quick")
-      .forEach((el) => el.remove());
+    const toggle = headerInner.querySelector("[data-nav-toggle]");
+    if (toggle) headerInner.insertBefore(wrap, toggle);
+    else headerInner.appendChild(wrap);
 
     syncSwitcherLabel();
     return wrap;
