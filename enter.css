@@ -25,11 +25,11 @@ body {
   min-height: 100vh;
   min-width: 0;
   width: 100%;
-  color: var(--foam);
+  color: #f4fff8;
   font-family: var(--font-body);
   overflow-x: hidden;
   position: relative;
-  background: #071510;
+  background: #04120e;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -37,10 +37,11 @@ body {
   position: fixed;
   inset: 0;
   background:
-    linear-gradient(120deg, rgba(7, 21, 16, 0.72), rgba(7, 21, 16, 0.45) 40%, rgba(7, 21, 16, 0.78)),
-    url("images/enter-bg.jpg") center / cover no-repeat;
+    linear-gradient(120deg, rgba(4, 18, 14, 0.78), rgba(4, 18, 14, 0.42) 40%, rgba(4, 18, 14, 0.82)),
+    url("images/safari-wa-bg.jpg") center / cover no-repeat;
   transform: scale(1.04);
   animation: bg-drift 18s ease-in-out infinite alternate;
+  filter: saturate(1.2) brightness(1.05);
   z-index: 0;
 }
 
@@ -49,10 +50,10 @@ body {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.28;
+  opacity: 0.4;
   background-image:
-    linear-gradient(rgba(232, 245, 239, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(232, 245, 239, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(37, 211, 102, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 234, 212, 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, #000 20%, transparent 78%);
 }
@@ -76,7 +77,7 @@ body {
   height: 360px;
   top: 8%;
   left: 6%;
-  background: rgba(11, 122, 83, 0.45);
+  background: rgba(37, 211, 102, 0.5);
   animation: orb 9s ease-in-out infinite alternate;
 }
 
@@ -85,7 +86,7 @@ body {
   height: 280px;
   right: 8%;
   bottom: 18%;
-  background: rgba(10, 110, 124, 0.4);
+  background: rgba(18, 140, 126, 0.45);
   animation: orb 11s ease-in-out infinite alternate-reverse;
 }
 
@@ -168,11 +169,11 @@ body {
 }
 
 .wordmark--splash .wordmark__accent {
-  background: linear-gradient(115deg, #e3f8ee 0%, #7ed0ad 40%, #2f9f82 72%, #0a6e7c 100%);
+  background: linear-gradient(115deg, #f4fff8 0%, #7dffb0 40%, #25d366 72%, #5eead4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 24px rgba(62, 169, 135, 0.32));
+  filter: drop-shadow(0 0 24px rgba(37, 211, 102, 0.55));
 }
 
 .wordmark--loader {
@@ -257,8 +258,9 @@ body {
 .enter-feature {
   padding: 0.95rem 0.7rem;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(232, 245, 239, 0.14);
+  background: rgba(8, 32, 24, 0.78);
+  border: 1px solid rgba(125, 255, 176, 0.35);
+  box-shadow: 0 0 16px rgba(37, 211, 102, 0.12);
   backdrop-filter: blur(10px);
 }
 
@@ -286,11 +288,12 @@ body {
   min-width: 220px;
   padding: 1.15rem 1.8rem 1.05rem;
   border-radius: 999px;
-  color: #062018;
-  background: linear-gradient(135deg, #d8f5e6 0%, #7ed0ad 45%, #3aa987 100%);
+  color: #04120e;
+  background: linear-gradient(135deg, #f4fff8 0%, #b6ffd4 40%, #25d366 100%);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.25) inset,
-    0 16px 40px rgba(11, 122, 83, 0.35);
+    0 0 0 1px rgba(255, 255, 255, 0.4) inset,
+    0 0 24px rgba(37, 211, 102, 0.55),
+    0 16px 40px rgba(0, 0, 0, 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
@@ -520,15 +523,9 @@ body {
   touch-action: manipulation;
 }
 
-.lang-switcher--dock .lang-quick {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  justify-content: center;
-  background: transparent;
-  border: 0;
-  padding: 0.15rem 0 0;
+.lang-switcher--dock .lang-quick,
+.lang-quick {
+  display: none !important;
 }
 
 .lang-switcher--dock .lang-quick__btn {
@@ -552,10 +549,10 @@ body {
 }
 
 html.safari-gate-lock .lang-switcher--dock,
+html.safari-gate-lock .lang-quick,
 html.safari-gate-lock .lang-switcher__select,
 html.safari-gate-lock .lang-quick__btn {
-  pointer-events: auto !important;
-  touch-action: manipulation;
+  display: none !important;
 }
 
 @media (max-width: 640px) {
