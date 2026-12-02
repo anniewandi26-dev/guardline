@@ -1,7 +1,7 @@
 (() => {
-  // Manual choice lasts for this browser session only.
-  // Every new open defaults to IP → language coordination.
-  const STORE_MODE = "shouhao_lang_mode"; // auto | manual
+  // Whole site follows IP → language on every page load.
+  // Dropdown can override on the current page only; next navigation re-reads IP.
+  const STORE_MODE = "shouhao_lang_mode"; // auto | manual (page-local only)
   const STORE_LANG = "shouhao_lang";
   const store = window.sessionStorage;
   const bundle = window.SHOUHAO_I18N;
@@ -12,6 +12,16 @@
   const strings = bundle.strings;
   const DEFAULT_LANG = bundle.defaultLang || "en";
   const codeSet = new Set(languages.map((l) => l.code));
+
+  // Drop older localStorage locks so IP always controls the site language.
+  try {
+    window.localStorage.removeItem(STORE_MODE);
+    window.localStorage.removeItem(STORE_LANG);
+    window.localStorage.removeItem("guardline_lang");
+    window.localStorage.removeItem("guardline_lang_mode");
+  } catch (_) {
+    /* ignore */
+  }
 
   const isValid = (code) => codeSet.has(code);
 
@@ -183,8 +193,15 @@
     currentLang = lang;
     currentMode = mode === "manual" ? "manual" : "auto";
     try {
-      store.setItem(STORE_MODE, currentMode);
-      store.setItem(STORE_LANG, currentLang);
+      // Keep page-local memory only so a mid-detect manual tap is respected once.
+      // Do not persist across navigations: every page boot re-syncs from IP.
+      if (currentMode === "manual") {
+        store.setItem(STORE_MODE, "manual");
+        store.setItem(STORE_LANG, currentLang);
+      } else {
+        store.removeItem(STORE_MODE);
+        store.removeItem(STORE_LANG);
+      }
     } catch (_) {
       /* ignore */
     }
@@ -241,39 +258,22 @@
   };
 
   const resolveInitial = async () => {
-    let mode = "auto";
-    let saved = null;
+    // Always coordinate language from IP for the whole site.
+    // Clear any previous session lock first so navigation cannot stick on a manual pick.
     try {
-      mode = store.getItem(STORE_MODE) || "auto";
-      saved = store.getItem(STORE_LANG);
+      store.removeItem(STORE_MODE);
+      store.removeItem(STORE_LANG);
     } catch (_) {
       /* ignore */
     }
-
-    // Same-tab session manual override only; new visits re-follow IP.
-    if (mode === "manual" && isValid(saved)) {
-      setLang(saved, "manual");
-      return;
-    }
+    currentMode = "auto";
 
     document.documentElement.classList.add("i18n-detecting");
     const country = await detectCountry();
     document.documentElement.classList.remove("i18n-detecting");
 
-    // User may have picked a language while IP was still detecting — never overwrite.
+    // If user changed language while IP was still resolving, keep that one-page choice.
     if (currentMode === "manual") return;
-
-    try {
-      if (store.getItem(STORE_MODE) === "manual") {
-        const picked = store.getItem(STORE_LANG);
-        if (isValid(picked)) {
-          setLang(picked, "manual");
-          return;
-        }
-      }
-    } catch (_) {
-      /* ignore */
-    }
 
     const lang = langFromCountry(country);
     setLang(lang, "auto");
@@ -377,11 +377,26 @@
   };
 
   const boot = async () => {
+    // Paint with a safe default first, then swap to IP language.
+    setLang(DEFAULT_LANG, "auto");
     buildSwitcher();
     await resolveInitial();
     applyDom(currentLang);
     readyResolve({ lang: currentLang, mode: currentMode });
   };
+
+  // Content packs may finish after first paint — re-apply so articles/news/tools follow IP lang.
+  const refreshWhenContentReady = () => {
+    if (window.SHOUHAO_CONTENT || window.SHOUHAO_NEWS_META) {
+      applyDom(currentLang);
+    }
+  };
+  window.addEventListener("load", refreshWhenContentReady);
+  document.addEventListener("DOMContentLoaded", () => {
+    document
+      .querySelectorAll('script[src*="content-locales"],script[src*="news-meta"]')
+      .forEach((s) => s.addEventListener("load", refreshWhenContentReady));
+  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
