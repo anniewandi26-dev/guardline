@@ -19,19 +19,20 @@
   inset: 0;
   background-color: #04120e;
   background-image:
-    radial-gradient(ellipse at 50% 38%, rgba(4, 14, 12, 0.28) 0%, rgba(4, 14, 12, 0.04) 34%, rgba(2, 10, 10, 0.08) 100%),
+    linear-gradient(180deg, #04120e 0%, #062018 45%, #04120e 100%),
     url("images/safari-wa-bg-portrait.jpg");
   background-position: center, center 62%;
   background-size: cover, cover;
   background-repeat: no-repeat;
+  background-blend-mode: multiply, normal;
   transform: scale(1.02);
-  filter: saturate(1.2) brightness(1.12);
+  filter: saturate(1.1) brightness(0.78);
 }
 
 @media (min-width: 900px) {
   .safari-gate__bg {
     background-image:
-      radial-gradient(ellipse at 50% 46%, rgba(4, 14, 12, 0.34) 0%, rgba(4, 14, 12, 0.06) 42%, rgba(2, 10, 10, 0.12) 100%),
+      linear-gradient(180deg, #04120e 0%, #062018 45%, #04120e 100%),
       url("images/safari-wa-bg.jpg");
     background-position: center, center;
   }
@@ -41,9 +42,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse at 16% 22%, rgba(37, 211, 102, 0.08), transparent 26%),
-    radial-gradient(ellipse at 86% 72%, rgba(18, 140, 126, 0.1), transparent 28%);
+  background: #04120ecc;
   pointer-events: none;
 }
 
@@ -55,25 +54,14 @@
   padding: 0.65rem 0.62rem 0.58rem;
   border-radius: 14px;
   color: #f4fff8;
-  background: linear-gradient(
-    165deg,
-    rgba(36, 92, 72, 0.97) 0%,
-    rgba(12, 48, 40, 0.98) 52%,
-    rgba(8, 32, 36, 0.99) 100%
-  );
-  border: 1.5px solid rgba(214, 255, 232, 0.92);
+  background: linear-gradient(165deg, #245c48 0%, #0c3028 52%, #082024 100%);
+  border: 1.5px solid #d6ffe8;
   box-shadow:
-    0 0 0 1px rgba(37, 211, 102, 0.7),
-    0 0 0 5px rgba(37, 211, 102, 0.16),
-    0 0 24px rgba(37, 211, 102, 0.72),
-    0 0 52px rgba(126, 208, 173, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 0 18px rgba(37, 211, 102, 0.16),
-    0 16px 36px rgba(0, 0, 0, 0.4);
+    0 0 0 1px #25d366,
+    0 0 24px rgba(37, 211, 102, 0.55),
+    0 16px 36px rgba(0, 0, 0, 0.55);
   text-align: center;
   font-family: "Outfit", "Noto Sans SC", "PingFang SC", sans-serif;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   transform: translateY(-2cm);
 }
 
@@ -128,8 +116,8 @@
   position: relative;
   padding: 0.38rem 0.5rem 0.38rem 1.55rem;
   border-radius: 9px;
-  background: rgba(37, 211, 102, 0.18);
-  border: 1px solid rgba(186, 255, 214, 0.5);
+  background: #14553a;
+  border: 1px solid #4ea87f;
   font-size: 0.74rem;
   line-height: 1.35;
   color: #f7fff9;
@@ -160,11 +148,11 @@
   margin: 0.45rem 0 0;
   padding: 0.45rem 0.55rem;
   border-radius: 10px;
-  background: rgba(62, 169, 135, 0.14);
-  border: 1px solid rgba(126, 208, 173, 0.28);
+  background: #14553a;
+  border: 1px solid #3d8a6c;
   font-size: 0.72rem;
   line-height: 1.4;
-  color: rgba(167, 230, 198, 0.95);
+  color: #d4f0e0;
   text-align: left;
 }
 
