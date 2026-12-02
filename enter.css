@@ -3,7 +3,7 @@
   --foam: #f4fff8;
   --jade: #25d366;
   --teal: #5eead4;
-  --mute: rgba(212, 240, 224, 0.78);
+  --mute: #c5e6d4;
   --font-brand: "Urbanist", "Outfit", sans-serif;
   --font-display: "Urbanist", "Noto Sans SC", "PingFang SC", sans-serif;
   --font-body: "Outfit", "Noto Sans SC", "PingFang SC", sans-serif;
@@ -38,21 +38,22 @@ body {
   inset: 0;
   background-color: #04120e;
   background-image:
-    radial-gradient(ellipse at 50% 42%, rgba(4, 14, 12, 0.28) 0%, rgba(4, 14, 12, 0.55) 55%, rgba(2, 10, 10, 0.82) 100%),
+    linear-gradient(180deg, #04120e 0%, #062018 42%, #04120e 100%),
     url("images/safari-wa-bg-portrait.jpg");
   background-position: center, center 58%;
   background-size: cover, cover;
   background-repeat: no-repeat;
+  background-blend-mode: multiply, normal;
   transform: scale(1.03);
   animation: bg-drift 18s ease-in-out infinite alternate;
-  filter: saturate(1.18) brightness(1.06);
+  filter: saturate(1.1) brightness(0.78);
   z-index: 0;
 }
 
 @media (min-width: 900px) {
   .enter-bg {
     background-image:
-      radial-gradient(ellipse at 50% 40%, rgba(4, 14, 12, 0.22) 0%, rgba(4, 14, 12, 0.5) 52%, rgba(2, 10, 10, 0.78) 100%),
+      linear-gradient(180deg, #04120e 0%, #062018 40%, #04120e 100%),
       url("images/safari-wa-bg.jpg");
     background-position: center, center;
   }
@@ -382,10 +383,7 @@ body {
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background:
-    radial-gradient(700px 360px at 50% 30%, rgba(37, 211, 102, 0.22), transparent 60%),
-    rgba(5, 16, 12, 0.9);
-  backdrop-filter: blur(14px);
+  background: #04120e;
 }
 
 .loader[hidden] {
@@ -435,7 +433,7 @@ body {
 .loader__bar {
   height: 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: #123528;
   overflow: hidden;
 }
 
@@ -468,20 +466,20 @@ body {
   padding: 0.55rem 0.75rem;
   border-radius: 10px;
   font-size: 0.88rem;
-  color: rgba(232, 245, 239, 0.45);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid transparent;
+  color: #8fb9a5;
+  background: #0a1c16;
+  border: 1px solid #1f5a45;
   transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
 
 .loader__steps li.is-on {
   color: #dff8ea;
-  background: rgba(11, 122, 83, 0.22);
-  border-color: rgba(126, 208, 173, 0.28);
+  background: #0f3026;
+  border-color: #4ea87f;
 }
 
 .loader__steps li.is-done {
-  color: rgba(232, 245, 239, 0.7);
+  color: #c5e6d4;
 }
 
 @media (max-width: 640px) {
