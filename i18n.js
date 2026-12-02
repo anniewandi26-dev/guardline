@@ -347,34 +347,10 @@
       document.body.appendChild(wrap);
     }
 
-    // One-tap chips under header (or above dock) — easiest path for main languages
-    if (!document.querySelector("[data-lang-quick-bar]")) {
-      const bar = document.createElement("div");
-      bar.className = "lang-quick";
-      bar.setAttribute("data-lang-quick-bar", "");
-      QUICK_LANGS.forEach((code) => {
-        const meta = getMeta(code);
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "lang-quick__btn";
-        b.setAttribute("data-lang-quick", code);
-        b.textContent = meta.native || code;
-        if (code === currentLang) b.classList.add("is-active");
-        b.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          setLang(code, "manual");
-          syncSwitcherLabel();
-        });
-        bar.appendChild(b);
-      });
-      const header = document.querySelector(".site-header");
-      if (header && header.parentNode) {
-        header.insertAdjacentElement("afterend", bar);
-      } else {
-        wrap.appendChild(bar);
-      }
-    }
+    // Remove leftover quick-language chips if any
+    document
+      .querySelectorAll("[data-lang-quick-bar], .lang-quick")
+      .forEach((el) => el.remove());
 
     syncSwitcherLabel();
     return wrap;
