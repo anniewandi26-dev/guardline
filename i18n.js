@@ -45,6 +45,16 @@
     readyResolve = resolve;
   });
 
+  const looksChinese = (value) => /[\u4e00-\u9fff]/.test(String(value ?? ""));
+
+  const readPackPath = (pack, path) => {
+    if (!pack || !path) return null;
+    return path.split(".").reduce((acc, key) => {
+      if (acc == null) return null;
+      return acc[key];
+    }, pack);
+  };
+
   const contentAt = (lang, path) => {
     // Prefer tiny news meta overlay for date/region/source (always localized).
     if (path && path.startsWith("news.") && window.SHOUHAO_NEWS_META) {
@@ -58,15 +68,25 @@
         if (meta && meta[field] != null) return meta[field];
       }
     }
-    const pack =
-      window.SHOUHAO_CONTENT?.[lang] ||
-      window.SHOUHAO_CONTENT?.en ||
-      window.SHOUHAO_CONTENT?.["zh-CN"];
-    if (!pack || !path) return null;
-    return path.split(".").reduce((acc, key) => {
-      if (acc == null) return null;
-      return acc[key];
-    }, pack);
+    const primary = window.SHOUHAO_CONTENT?.[lang];
+    const english = window.SHOUHAO_CONTENT?.en;
+    // Never fall back to zh-CN for non-Chinese UI — that caused Malay/Chinese mixups.
+    const chinese = lang.startsWith("zh")
+      ? window.SHOUHAO_CONTENT?.["zh-CN"]
+      : null;
+    let value = readPackPath(primary, path);
+    if (value == null) value = readPackPath(english, path);
+    if (value == null) value = readPackPath(chinese, path);
+    // Safety: if a non-Chinese language pack still has Chinese leftovers, use English.
+    if (
+      value != null &&
+      !String(lang).startsWith("zh") &&
+      looksChinese(value)
+    ) {
+      const enVal = readPackPath(english, path);
+      if (enVal != null && !looksChinese(enVal)) return enVal;
+    }
+    return value;
   };
 
   const applyContent = (lang) => {
