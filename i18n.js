@@ -1,9 +1,8 @@
 (() => {
-  // Whole site follows IP → language on every page load.
-  // Dropdown can override on the current page only; next navigation re-reads IP.
-  const STORE_MODE = "shouhao_lang_mode"; // auto | manual (page-local only)
-  const STORE_LANG = "shouhao_lang";
-  const store = window.sessionStorage;
+  // Default: IP → language. Manual dropdown choice persists across pages until reset to Auto.
+  const STORE_MODE = "guardline_lang_mode"; // auto | manual
+  const STORE_LANG = "guardline_lang";
+  const store = window.localStorage;
   const bundle = window.SHOUHAO_I18N;
   if (!bundle || !bundle.strings) return;
 
@@ -13,12 +12,12 @@
   const DEFAULT_LANG = bundle.defaultLang || "en";
   const codeSet = new Set(languages.map((l) => l.code));
 
-  // Drop older localStorage locks so IP always controls the site language.
+  // Migrate / clear legacy keys that used to force sticky wrong languages.
   try {
-    window.localStorage.removeItem(STORE_MODE);
-    window.localStorage.removeItem(STORE_LANG);
-    window.localStorage.removeItem("guardline_lang");
-    window.localStorage.removeItem("guardline_lang_mode");
+    window.sessionStorage.removeItem("shouhao_lang_mode");
+    window.sessionStorage.removeItem("shouhao_lang");
+    window.localStorage.removeItem("shouhao_lang_mode");
+    window.localStorage.removeItem("shouhao_lang");
   } catch (_) {
     /* ignore */
   }
@@ -213,19 +212,27 @@
     currentLang = lang;
     currentMode = mode === "manual" ? "manual" : "auto";
     try {
-      // Keep page-local memory only so a mid-detect manual tap is respected once.
-      // Do not persist across navigations: every page boot re-syncs from IP.
       if (currentMode === "manual") {
         store.setItem(STORE_MODE, "manual");
         store.setItem(STORE_LANG, currentLang);
       } else {
-        store.removeItem(STORE_MODE);
+        store.setItem(STORE_MODE, "auto");
         store.removeItem(STORE_LANG);
       }
     } catch (_) {
       /* ignore */
     }
     applyDom(currentLang);
+  };
+
+  const readSavedManual = () => {
+    try {
+      if (store.getItem(STORE_MODE) !== "manual") return null;
+      const saved = store.getItem(STORE_LANG);
+      return isValid(saved) ? saved : null;
+    } catch (_) {
+      return null;
+    }
   };
 
   const detectCountry = async () => {
@@ -278,22 +285,19 @@
   };
 
   const resolveInitial = async () => {
-    // Always coordinate language from IP for the whole site.
-    // Clear any previous session lock first so navigation cannot stick on a manual pick.
-    try {
-      store.removeItem(STORE_MODE);
-      store.removeItem(STORE_LANG);
-    } catch (_) {
-      /* ignore */
+    // Manual choice wins across the whole site until user picks Auto again.
+    const savedManual = readSavedManual();
+    if (savedManual) {
+      setLang(savedManual, "manual");
+      return;
     }
-    currentMode = "auto";
 
     document.documentElement.classList.add("i18n-detecting");
     const country = await detectCountry();
     document.documentElement.classList.remove("i18n-detecting");
 
-    // If user changed language while IP was still resolving, keep that one-page choice.
-    if (currentMode === "manual") return;
+    // User may have switched manually while geo lookup was in flight.
+    if (currentMode === "manual" || readSavedManual()) return;
 
     const lang = langFromCountry(country);
     setLang(lang, "auto");
@@ -303,7 +307,12 @@
 
   const syncSwitcherLabel = () => {
     const select = document.querySelector("[data-lang-select]");
-    if (select && select.value !== currentLang) select.value = currentLang;
+    if (select) {
+      const want = currentMode === "manual" ? currentLang : "__auto__";
+      if (select.value !== want) select.value = want;
+      const autoOpt = select.querySelector('option[value="__auto__"]');
+      if (autoOpt) autoOpt.textContent = t("lang.auto", {}, currentLang);
+    }
     const label = document.querySelector("[data-lang-label]");
     if (label) label.textContent = t("lang.label", {}, currentLang);
     document.querySelectorAll("[data-lang-quick]").forEach((b) => {
@@ -351,16 +360,37 @@
     select.className = "lang-switcher__select";
     select.setAttribute("data-lang-select", "");
     select.setAttribute("aria-label", t("lang.label", {}, currentLang));
+
+    const autoOpt = document.createElement("option");
+    autoOpt.value = "__auto__";
+    autoOpt.textContent = t("lang.auto", {}, currentLang);
+    if (currentMode !== "manual") autoOpt.selected = true;
+    select.appendChild(autoOpt);
+
     languages.forEach((lang) => {
       const opt = document.createElement("option");
       opt.value = lang.code;
       opt.textContent = lang.native;
-      if (lang.code === currentLang) opt.selected = true;
+      if (currentMode === "manual" && lang.code === currentLang) opt.selected = true;
       select.appendChild(opt);
     });
     // Native select — uses OS picker on iOS/Android (most reliable tap target)
-    select.addEventListener("change", () => {
-      setLang(select.value, "manual");
+    select.addEventListener("change", async () => {
+      if (select.value === "__auto__") {
+        try {
+          store.setItem(STORE_MODE, "auto");
+          store.removeItem(STORE_LANG);
+        } catch (_) {
+          /* ignore */
+        }
+        currentMode = "auto";
+        document.documentElement.classList.add("i18n-detecting");
+        const country = await detectCountry();
+        document.documentElement.classList.remove("i18n-detecting");
+        setLang(langFromCountry(country), "auto");
+      } else {
+        setLang(select.value, "manual");
+      }
       syncSwitcherLabel();
     });
 
@@ -396,8 +426,9 @@
   };
 
   const boot = async () => {
-    // Paint with a safe default first, then swap to IP language.
-    setLang(DEFAULT_LANG, "auto");
+    const savedManual = readSavedManual();
+    // Paint saved manual language immediately, otherwise English then IP.
+    setLang(savedManual || DEFAULT_LANG, savedManual ? "manual" : "auto");
     buildSwitcher();
     await resolveInitial();
     applyDom(currentLang);
