@@ -208,21 +208,7 @@
       return;
     }
 
-    // Desktop / laptop (Windows, Mac Chrome/Edge/Firefox, etc.): open freely
-    if (isDesktopBrowser()) {
-      markSafariOk();
-      hide();
-      return;
-    }
-
-    // Android browsers: open freely (no Safari hand-off)
-    if (isAndroid()) {
-      markSafariOk();
-      hide();
-      return;
-    }
-
-    // iOS in-app / non-Safari browsers only: show Safari hand-off card
+    // All other browsers (desktop / Android / iOS in-app): show Safari hand-off
     show();
 
     if (window.ShouhaoI18n?.ready) {
