@@ -18,23 +18,18 @@
   position: absolute;
   inset: 0;
   background-color: #04120e;
-  background-image:
-    linear-gradient(180deg, #04120e 0%, #062018 45%, #04120e 100%),
-    url("images/safari-wa-bg-portrait.jpg");
-  background-position: center, center 62%;
-  background-size: cover, cover;
+  background-image: url("images/safari-wa-bg-portrait.jpg");
+  background-position: center 58%;
+  background-size: cover;
   background-repeat: no-repeat;
-  background-blend-mode: multiply, normal;
-  transform: scale(1.02);
-  filter: saturate(1.1) brightness(0.78);
+  transform: scale(1.03);
+  filter: saturate(1.2) brightness(1.08);
 }
 
 @media (min-width: 900px) {
   .safari-gate__bg {
-    background-image:
-      linear-gradient(180deg, #04120e 0%, #062018 45%, #04120e 100%),
-      url("images/safari-wa-bg.jpg");
-    background-position: center, center;
+    background-image: url("images/safari-wa-bg.jpg");
+    background-position: center;
   }
 }
 
@@ -42,7 +37,10 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: #04120ecc;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 18%, rgba(4, 14, 12, 0.22) 58%, rgba(2, 10, 10, 0.42) 100%),
+    radial-gradient(ellipse at 16% 22%, rgba(37, 211, 102, 0.1), transparent 28%),
+    radial-gradient(ellipse at 86% 72%, rgba(18, 140, 126, 0.12), transparent 30%);
   pointer-events: none;
 }
 
