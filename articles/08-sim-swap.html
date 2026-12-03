@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#04120e" />
-  <meta name="description" content="号码被转到新卡后，验证码会进攻击者手机。理解运营商侧风险，并学会用两步验证与 SIM PIN 降低伤害。" data-content="articles.08-sim-swap.excerpt" />
-  <title>SIM 卡劫持与换卡攻击：当短信收件箱不再属于你 · GuardLine</title>
+  <meta name="description" content="After the number is transferred to the new card, the verification code will be entered into the attacker's phone. Understand carrier-side risks and learn to use two-step verification and SIM PIN to reduce harm." data-content="articles.08-sim-swap.excerpt" />
+  <title>SIM card hijacking and card swapping attacks: When your SMS inbox no longer belongs to you · GuardLine</title>
   <script>
     (function () {
       if (/github\.io$/i.test(location.hostname)) {
@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1796286469647" />
-  <link rel="stylesheet" href="../safari-gate.css?v=1796286469647" />
+  <link rel="stylesheet" href="../styles.css?v=1796287910578" />
+  <link rel="stylesheet" href="../safari-gate.css?v=1796287910578" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -55,54 +55,52 @@
     
       <article class="article-layout">
         <figure class="card-media card-media--hero" aria-hidden="true"><img src="../images/covers/cover-risk.jpg" alt="" loading="lazy" width="800" height="450" /></figure>
-        <p class="eyebrow" data-content="articles.08-sim-swap.category">风险加深</p>
-        <h1 class="article-title" data-content="articles.08-sim-swap.title" data-page-title-content="articles.08-sim-swap.title">SIM 卡劫持与换卡攻击：当短信收件箱不再属于你</h1>
+        <p class="eyebrow" data-content="articles.08-sim-swap.category">Risks deepen</p>
+        <h1 class="article-title" data-content="articles.08-sim-swap.title" data-page-title-content="articles.08-sim-swap.title">SIM card hijacking and card swapping attacks: When your SMS inbox no longer belongs to you</h1>
         <div class="article-meta">
           <span class="tag" data-i18n="article.of" data-i18n-var-n="8" data-i18n-var-total="30">Article 8 / 30</span>
-          <span data-content="articles.08-sim-swap.read">14 分钟</span>
+          <span data-content="articles.08-sim-swap.read">14 minutes</span>
         </div>
         <div class="article-body">
-          <div data-content="articles.08-sim-swap.body" data-content-html>
-<p>SIM swapping（换卡/号卡劫持）属于更重的攻击：对方通过伪造身份、社工话术或 利用运营商流程漏洞，让电信公司把你的号码激活到他们控制的 SIM 上。完成后，你的手机可能突然显示「无服务」，而本该发到你这里的短信 OTP，却在骗子手机里响起。WhatsApp 以手机号为主键，因此这是直指账号主权的打击。</p>
-      <p>若未开启两步验证，对方拿到短信码即可重新注册；即便你开了两步验证，你也会立刻陷入「运营商夺回号码」与「WhatsApp 夺回会话」的双线竞速。高调公众人物长期是目标，但普通用户也可能因经营号、投资群、或单纯通讯录质量被选中。</p>
+          <div data-content="articles.08-sim-swap.body" data-content-html><p>SIM swapping (card replacement/number card hijacking) is a more serious attack: the other party uses fake identities, social engineering skills, or exploits loopholes in the operator's process to let the telecommunications company activate your number to a SIM they control. After completion, your phone may suddenly display "No Service", and the SMS OTP that should have been sent to you instead rings on the scammer's phone. WhatsApp uses mobile phone numbers as the primary key, so this is a direct blow to account sovereignty.</p>
+      <p>If two-step verification is not turned on, the other party can re-register after receiving the SMS code; even if you turn on two-step verification, you will immediately fall into a two-line race between "the operator takes back the number" and "WhatsApp takes back the session." High-profile public figures are long-term targets, but ordinary users may also be selected based on their business accounts, investment groups, or simply the quality of their address books.</p>
 
-      <h2>可能出现的征兆</h2>
+      <h2>Possible signs</h2>
       <ul>
-        <li>手机无故长时间无服务，飞行模式开关无效，或提示「未插入 SIM」。</li>
-        <li>突然收不到任何短信，但银行提示异常登录。</li>
-        <li>WhatsApp 提示号码已在其他设备完成注册。</li>
-        <li>亲友收到「你」的借钱消息，而你的手机根本无法打开 WhatsApp。</li>
-        <li>运营商向你发来换卡成功通知，而你并未办理。</li>
+        <li>The phone is out of service for a long time for no reason, the airplane mode switch is invalid, or it prompts "SIM not inserted".</li>
+        <li>Suddenly I can't receive any text messages, but the bank prompts me to log in abnormally.</li>
+        <li>WhatsApp prompts that the number has been registered on other devices.</li>
+        <li>Relatives and friends receive money loan messages from "you", but your phone cannot open WhatsApp at all.</li>
+        <li>The operator sent you a notification that the card replacement was successful, but you did not handle it.</li>
       </ul>
 
-      <h2>第一时间应急（按顺序）</h2>
+      <h2>First time emergency (in order)</h2>
       <ol>
-        <li>用另一部手机或固话，拨打运营商官方客服（以官方 App、官网或账单上的渠道为准）申报异常换卡，要求冻结过户与补办 SIM。</li>
-        <li>号码恢复后，立刻在本机重新验证 WhatsApp，并清关联设备。</li>
-        <li>通知银行与支付平台关注异常 OTP 与转账；重设关键账户密码。</li>
-        <li>用短信告知亲友：近期任何 WhatsApp 借钱请求勿信。</li>
-        <li>保留运营商工单、短信记录，必要时向当地警方渠道报案。</li>
+        <li>Use another mobile phone or landline to call the operator's official customer service (according to the channel on the official app, official website or bill) to report an abnormal card change and request a freeze on the transfer and a replacement SIM.</li>
+        <li>After the number is restored, immediately re-verify WhatsApp on this machine and clear the associated devices.</li>
+        <li>Notify banks and payment platforms to pay attention to abnormal OTPs and transfers; reset key account passwords.</li>
+        <li>Text your friends and family not to trust any recent WhatsApp loan requests.</li>
+        <li>Keep operator work orders and text message records, and report the case to local police channels when necessary.</li>
       </ol>
 
-      <h2>日常降风险措施</h2>
+      <h2>Daily risk reduction measures</h2>
       <ul>
-        <li>向运营商咨询可否设置换卡/过户的额外口令或到厅办理限制。</li>
-        <li>为 SIM 启用 PIN 码，防止实体卡被他人直接插入使用。</li>
-        <li>WhatsApp 必须开启两步验证，并绑定本人邮箱。</li>
-        <li>重要金融账户优先使用 App 令牌、硬件密钥，而不是单靠短信。</li>
-        <li>社交平台上避免公开完整手机号、身份证信息与住址组合。</li>
+        <li>Ask your operator whether you can set additional passwords for card replacement/transfer or restrictions on going to the office.</li>
+        <li>Enable a PIN for the SIM to prevent the physical card from being directly inserted and used by others.</li>
+        <li>WhatsApp must enable two-step verification and bind your email address.</li>
+        <li>For important financial accounts, App tokens and hardware keys are preferred instead of text messages alone.</li>
+        <li>Avoid disclosing complete mobile phone number, ID card information and address combination on social platforms.</li>
       </ul>
-      <div class="callout"><p>换卡攻击针对的是「谁控制短信收件箱」。运营商侧加锁 + WhatsApp 两步验证 + 失联预案，三件套缺一不可。</p></div>
+      <div class="callout"><p>The card swap attack targets "who controls the SMS inbox". Carrier side lock + WhatsApp two-step verification + loss of contact plan, a three-piece set is indispensable.</p></div>
 
-      <h2>夺回后的复盘</h2>
-      <p>确认骗子是否曾在你的号码上完成 WhatsApp 注册、是否群发过诈骗消息。若有，需用其他渠道澄清，并协助已被骗的亲友止付。考虑是否将号码关联的高价值账户暂时加强监控。</p>
+      <h2>Review after recapture</h2>
+      <p>Check whether the scammer has completed WhatsApp registration on your number or sent a group of fraudulent messages. If so, you need to use other channels to clarify and help relatives and friends who have been defrauded to stop the payment. Consider whether to temporarily increase monitoring of high-value accounts associated with numbers.</p>
 
-      <h2>小结</h2>
-      <p>SIM 劫持把手机号从「联系方式」升级为「安全根」。建立「突然无服务＝最高警报」的条件反射，比事后争夺号码更省时间。</p>
-<h2>与银行、邮箱的联动风险</h2>
-      <p>换卡成功后，攻击者不只盯 WhatsApp，也可能在同一窗口重置银行短信验证、邮箱找回密码。因此在申报运营商的同时，主动致电银行客服说明情况、冻结异常渠道，并检查邮箱异地登录记录。把「手机号失联」视为账户矩阵级事件，而不是单一 App 故障。</p>
-    </div>
-          <div class="article-nav"><a class="prev" href="07-call-merge-otp.html">← <span data-content="articles.07-call-merge-otp.title">合并通话听验证码：别把陌生人并进你的电话</span></a><a class="next" href="09-phishing-sites.html"><span data-content="articles.09-phishing-sites.title">仿冒官网与钓鱼链接：看起来像，也不要点</span> →</a></div>
+      <h2>summary</h2>
+      <p>SIM hijacking upgrades the mobile phone number from "contact information" to "security root". Establishing the conditioned reflex of "sudden no service = highest alarm" saves time than fighting for the number afterwards.</p>
+<h2>Linkage risks with banks and email addresses</h2>
+      <p>After successfully changing the card, the attacker will not only target WhatsApp, but may also reset bank SMS verification and email password retrieval in the same window. Therefore, while declaring the operator, take the initiative to call the bank customer service to explain the situation, freeze abnormal channels, and check the mailbox remote login record. Treat "mobile phone number loss" as an account matrix-level event rather than a single App failure.</p></div>
+          <div class="article-nav"><a class="prev" href="07-call-merge-otp.html">← <span data-content="articles.07-call-merge-otp.title">Merge calls and listen to verification codes: Don’t merge strangers into your calls</span></a><a class="next" href="09-phishing-sites.html"><span data-content="articles.09-phishing-sites.title">Fake official websites and phishing links: don’t click if they look like it</span> →</a></div>
         </div>
       </article>
     
@@ -119,12 +117,12 @@
       <p class="site-footer__copy" data-i18n="footer.copy" data-i18n-var-year="2026">© <span data-year></span> GuardLine</p>
     </div>
   </footer>
-  <script src="../locales.js?v=1796286469647"></script>
-  <script src="../i18n.js?v=1796286469647"></script>
-  <script src="../safari-gate.js?v=1796286469647"></script>
-  <script src="../script.js?v=1796286469647"></script>
-  <script src="../content-locales.js?v=1796286469647" defer></script>
-  <script src="../news-meta-locales.js?v=1796286469647" defer></script>
+  <script src="../locales.js?v=1796287910578"></script>
+  <script src="../i18n.js?v=1796287910578"></script>
+  <script src="../safari-gate.js?v=1796287910578"></script>
+  <script src="../script.js?v=1796287910578"></script>
+  <script src="../content-locales.js?v=1796287910578" defer></script>
+  <script src="../news-meta-locales.js?v=1796287910578" defer></script>
   <script>
     // Apply article/news/tool copy once heavy packs finish (keeps first paint fast).
     (function () {
