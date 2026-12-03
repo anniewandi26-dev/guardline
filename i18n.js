@@ -88,6 +88,46 @@
     return value;
   };
 
+  const contentPackLoads = new Map();
+
+  const packUrl = (code) => {
+    const v =
+      document.querySelector('meta[name="guardline-asset-v"]')?.content || "1";
+    const url = new URL(
+      `content/packs/${encodeURIComponent(code)}.json`,
+      document.baseURI || location.href
+    );
+    url.searchParams.set("v", v);
+    return url.href;
+  };
+
+  const loadContentPack = (code) => {
+    if (!code) return Promise.resolve();
+    window.SHOUHAO_CONTENT = window.SHOUHAO_CONTENT || {};
+    if (window.SHOUHAO_CONTENT[code]) return Promise.resolve();
+    if (contentPackLoads.has(code)) return contentPackLoads.get(code);
+    const job = fetch(packUrl(code), { cache: "force-cache" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data) window.SHOUHAO_CONTENT[code] = data;
+      })
+      .catch(() => {
+        /* keep English HTML fallback */
+      })
+      .finally(() => {
+        contentPackLoads.delete(code);
+      });
+    contentPackLoads.set(code, job);
+    return job;
+  };
+
+  const ensureContentPacks = async (lang) => {
+    const need = new Set(["en"]);
+    if (lang) need.add(lang);
+    if (String(lang || "").startsWith("zh")) need.add("zh-CN");
+    await Promise.all([...need].map((code) => loadContentPack(code)));
+  };
+
   const applyContent = (lang) => {
     if (!window.SHOUHAO_CONTENT) return;
 
@@ -223,6 +263,9 @@
       /* ignore */
     }
     applyDom(currentLang);
+    ensureContentPacks(currentLang).then(() => {
+      if (currentLang === lang) applyDom(currentLang);
+    });
   };
 
   const readSavedManual = () => {
@@ -435,17 +478,15 @@
     readyResolve({ lang: currentLang, mode: currentMode });
   };
 
-  // Content packs may finish after first paint — re-apply so articles/news/tools follow IP lang.
-  const refreshWhenContentReady = () => {
-    if (window.SHOUHAO_CONTENT || window.SHOUHAO_NEWS_META) {
-      applyDom(currentLang);
-    }
+  // Lightweight news meta may finish after first paint.
+  const refreshWhenMetaReady = () => {
+    if (window.SHOUHAO_NEWS_META) applyDom(currentLang);
   };
-  window.addEventListener("load", refreshWhenContentReady);
+  window.addEventListener("load", refreshWhenMetaReady);
   document.addEventListener("DOMContentLoaded", () => {
     document
-      .querySelectorAll('script[src*="content-locales"],script[src*="news-meta"]')
-      .forEach((s) => s.addEventListener("load", refreshWhenContentReady));
+      .querySelectorAll('script[src*="news-meta"]')
+      .forEach((s) => s.addEventListener("load", refreshWhenMetaReady));
   });
 
   if (document.readyState === "loading") {
