@@ -1,9 +1,9 @@
 :root {
-  --ink: #0e231c;
-  --foam: #f4fff8;
-  --jade: #25d366;
-  --teal: #5eead4;
-  --mute: #c5e6d4;
+  --ink: #07111f;
+  --foam: #e8f7ff;
+  --jade: #b6ff2e;
+  --teal: #3fd0ff;
+  --mute: #9bb6d0;
   --font-brand: "Urbanist", "Outfit", sans-serif;
   --font-display: "Urbanist", "Noto Sans SC", "PingFang SC", sans-serif;
   --font-body: "Outfit", "Noto Sans SC", "PingFang SC", sans-serif;
@@ -32,22 +32,25 @@ body {
   font-family: var(--font-body);
   overflow-x: hidden;
   position: relative;
-  background: #04120e;
+  background: #050b1a;
   -webkit-text-size-adjust: 100%;
-  box-shadow: 0 0 0 1px #143528;
+  box-shadow: 0 0 0 1px #163255;
 }
 
 .enter-bg {
   position: fixed;
   inset: 0;
-  background-color: #04120e;
-  background-image: url("images/safari-wa-bg-portrait.jpg");
-  background-position: center 58%;
-  background-size: cover;
+  background-color: #050b1a;
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(63, 208, 255, 0.22), transparent 42%),
+    radial-gradient(circle at 50% 62%, rgba(182, 255, 46, 0.14), transparent 48%),
+    url("images/brand/signage-hero.jpg");
+  background-position: center, center, center 18%;
+  background-size: auto, auto, cover;
   background-repeat: no-repeat;
-  transform: scale(1.03);
+  transform: scale(1.04);
   animation: bg-drift 18s ease-in-out infinite alternate;
-  filter: saturate(1.18) brightness(1.06);
+  filter: saturate(1.2) brightness(0.72);
   z-index: 0;
 }
 
@@ -55,14 +58,19 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 42%, transparent 12%, rgba(4, 14, 12, 0.28) 62%, rgba(2, 10, 10, 0.55) 100%);
+  background:
+    linear-gradient(180deg, rgba(5, 11, 26, 0.35) 0%, rgba(5, 11, 26, 0.72) 48%, rgba(3, 8, 18, 0.92) 100%),
+    radial-gradient(ellipse at 50% 40%, transparent 10%, rgba(5, 11, 26, 0.55) 70%);
   pointer-events: none;
 }
 
 @media (min-width: 900px) {
   .enter-bg {
-    background-image: url("images/safari-wa-bg.jpg");
-    background-position: center;
+    background-image:
+      radial-gradient(circle at 50% 18%, rgba(63, 208, 255, 0.22), transparent 42%),
+      radial-gradient(circle at 50% 62%, rgba(182, 255, 46, 0.14), transparent 48%),
+      url("images/brand/signage-hero.jpg");
+    background-position: center, center, center;
   }
 }
 
@@ -193,6 +201,27 @@ body {
   text-shadow: 0 0 28px rgba(186, 255, 220, 0.18), 0 18px 50px rgba(0, 0, 0, 0.45);
 }
 
+.enter-brand--signage {
+  width: min(100%, 360px);
+  margin: 0 auto;
+  font-size: 0;
+  text-shadow: none;
+  animation: brand-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.enter-signage {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 22px;
+  border: 1px solid rgba(63, 208, 255, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(182, 255, 46, 0.22),
+    0 0 36px rgba(63, 208, 255, 0.28),
+    0 0 48px rgba(182, 255, 46, 0.16),
+    0 22px 50px rgba(0, 0, 0, 0.5);
+}
+
 .wordmark {
   display: inline-flex;
   align-items: baseline;
@@ -207,32 +236,24 @@ body {
   animation: brand-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.wordmark--splash .wordmark__lead {
-  color: #f4fbf8;
+.wordmark--splash .wordmark__lead,
+.wordmark--loader .wordmark__lead {
+  color: #f3f7ff;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
 }
 
-.wordmark--splash .wordmark__accent {
-  background: linear-gradient(115deg, #f4fff8 0%, #7dffb0 40%, #25d366 72%, #5eead4 100%);
+.wordmark--splash .wordmark__accent,
+.wordmark--loader .wordmark__accent {
+  background: linear-gradient(115deg, #f2ff9a 0%, #b6ff2e 42%, #7dff3a 78%, #3fd0ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 24px rgba(37, 211, 102, 0.55));
+  filter: drop-shadow(0 0 22px rgba(182, 255, 46, 0.55));
 }
 
 .wordmark--loader {
   font-size: 1.65rem;
   letter-spacing: -0.04em;
-}
-
-.wordmark--loader .wordmark__lead {
-  color: #e8f5ef;
-}
-
-.wordmark--loader .wordmark__accent {
-  background: linear-gradient(120deg, #b8ebcf, #3aa987);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .enter-brand-tag {
@@ -260,20 +281,20 @@ body {
 .enter-btn {
   display: block;
   align-self: center;
-  margin: 1.85rem auto 0;
+  margin: 1.45rem auto 0;
   border: 0;
   cursor: pointer;
   width: min(100%, 320px);
   min-width: 240px;
   padding: 1.35rem 1.9rem 1.2rem;
   border-radius: 999px;
-  color: #04120e;
+  color: #07111f;
   background:
-    linear-gradient(135deg, #ffffff 0%, #eafff2 22%, #7dffb0 55%, #25d366 100%);
-  border: 2px solid #f4fff8;
+    linear-gradient(135deg, #ffffff 0%, #f2ff9a 18%, #b6ff2e 52%, #3fd0ff 100%);
+  border: 2px solid #e8f7ff;
   box-shadow:
-    0 0 0 3px rgba(37, 211, 102, 0.45),
-    0 0 0 8px rgba(125, 255, 176, 0.18),
+    0 0 0 3px rgba(182, 255, 46, 0.4),
+    0 0 0 8px rgba(63, 208, 255, 0.16),
     0 0 42px rgba(37, 211, 102, 0.95),
     0 0 80px rgba(125, 255, 176, 0.45),
     0 18px 40px rgba(0, 0, 0, 0.4),
@@ -508,15 +529,19 @@ body {
   animation: rise 0.45s ease both;
 }
 
+.loader__badge {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1rem;
+  display: block;
+  border-radius: 22px;
+  object-fit: cover;
+  border: 1px solid rgba(63, 208, 255, 0.45);
+  box-shadow: 0 0 28px rgba(182, 255, 46, 0.28), 0 0 34px rgba(63, 208, 255, 0.22);
+}
+
 .loader__ring {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 1.2rem;
-  border-radius: 50%;
-  border: 3px solid rgba(232, 245, 239, 0.18);
-  border-top-color: #7ed0ad;
-  border-right-color: var(--teal);
-  animation: spin 0.9s linear infinite;
+  display: none;
 }
 
 @keyframes spin {
