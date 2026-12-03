@@ -11,16 +11,18 @@
     return /Macintosh/i.test(s) && Number(navigator.maxTouchPoints || 0) > 1;
   };
 
+  const isAndroid = () => /Android/i.test(ua());
+
+  /** Desktop / laptop browsers (Windows, macOS Chrome/Edge/Firefox, Linux). */
+  const isDesktopBrowser = () => !isIOSFamily() && !isAndroid();
+
   /**
    * Real Apple Safari only (iPhone / iPad / Mac).
-   * Must NOT false-negative: a wrong "no" locks Safari users behind the gate
-   * and previously also fired x-safari redirects that break the page.
    */
   const isSafariBrowser = () => {
     const s = ua();
     const v = vendor();
 
-    // Hard excludes: other browsers / in-app WebViews
     if (
       /Android|CriOS|FxiOS|EdgiOS|OPiOS|Edg\/|OPR\/|OPT\/|Chromium|Chrome\/|CriOS|SamsungBrowser|UCBrowser|QQBrowser|MicroMessenger|FBAN|FBAV|Instagram|Line\/|Twitter|LinkedInApp|Snapchat|GSA\//i.test(
         s
@@ -33,13 +35,9 @@
     const hasSafariToken = /Safari/i.test(s);
     const hasVersionToken = /Version\/\d+/i.test(s);
 
-    // Standard Safari (macOS + iOS): Apple vendor + Safari + Version/x
     if (appleVendor && hasSafariToken && hasVersionToken) return true;
-
-    // Some Safari builds still expose Apple vendor + Safari without Chrome family
     if (appleVendor && hasSafariToken) return true;
 
-    // Real iPhone/iPad Safari UA (no CriOS/FxiOS). Vendor may be empty in rare cases.
     if (
       isIOSFamily() &&
       hasSafariToken &&
@@ -70,7 +68,6 @@
   const tryOpenSafari = () => {
     const url = absoluteUrl();
 
-    // Always copy so user can paste into Safari if hand-off fails
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).catch(() => {});
@@ -79,25 +76,8 @@
       /* ignore */
     }
 
-    // Only attempt Safari scheme on Apple mobile / iPadOS.
-    // Never auto-navigate desktop Windows/Linux to a dead protocol (breaks the tab).
-    if (!isIOSFamily()) {
-      // macOS Chrome/Firefox: try scheme once via hidden link (no forced location.href)
-      if (/Macintosh|Mac OS X/i.test(ua()) && !/Android/i.test(ua())) {
-        try {
-          const a = document.createElement("a");
-          a.href = safariSchemeUrl();
-          a.rel = "noopener";
-          a.style.display = "none";
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        } catch {
-          /* ignore */
-        }
-      }
-      return;
-    }
+    // Only attempt Safari hand-off on iOS / iPadOS in-app browsers.
+    if (!isIOSFamily()) return;
 
     const scheme = safariSchemeUrl();
     try {
@@ -112,10 +92,8 @@
       /* ignore */
     }
 
-    // Soft fallback — only on iOS family, and only after a short delay
     setTimeout(() => {
       try {
-        // If we somehow became Safari mid-flight, stop
         if (isSafariBrowser()) return;
         location.href = scheme;
       } catch {
@@ -154,6 +132,9 @@
     root.innerHTML = `
       <div class="safari-gate__phone">
         <div class="safari-gate__bg" aria-hidden="true"></div>
+        <figure class="safari-gate__signage" aria-hidden="true">
+          <img src="images/brand/signage.jpg" alt="" width="640" height="640" decoding="async" />
+        </figure>
         <div class="safari-gate__panel">
           <div class="safari-gate__mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.8H22l-5.5 4.2 2.1 6.8L12 16.8 5.4 19.8l2.1-6.8L2 8.8h7.6L12 2z"/></svg>
@@ -172,7 +153,6 @@
     root.querySelector("#safari-gate-btn").addEventListener("click", (e) => {
       e.preventDefault();
       tryOpenSafari();
-      // Always let users continue into ENTER → 10s loader after the hand-off attempt.
       markSafariOk();
       hide();
     });
@@ -216,16 +196,28 @@
   };
 
   const boot = () => {
-    // Safari users: never redirect, never show gate
+    // Real Safari: never show gate
     if (isSafariBrowser()) {
       markSafariOk();
       hide();
       return;
     }
 
-    // Non-Safari: show gate only. Do NOT auto-jump to x-safari on load —
-    // that previously could break real Safari when detection failed, and
-    // breaks desktop tabs that don't understand the protocol.
+    // Desktop / laptop (Windows, Mac Chrome/Edge/Firefox, etc.): open freely
+    if (isDesktopBrowser()) {
+      markSafariOk();
+      hide();
+      return;
+    }
+
+    // Android browsers: open freely (no Safari hand-off)
+    if (isAndroid()) {
+      markSafariOk();
+      hide();
+      return;
+    }
+
+    // iOS in-app / non-Safari browsers only: show Safari hand-off card
     show();
 
     if (window.ShouhaoI18n?.ready) {
@@ -247,7 +239,6 @@
     });
   };
 
-  // Run as early as possible so Safari never flashes the gate
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
   } else {
