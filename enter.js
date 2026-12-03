@@ -10,7 +10,7 @@
 
   if (!btn || !loader) return;
 
-  const DURATION = 5000;
+  const DURATION = 10000;
   const destination = "home.html";
   let running = false;
 
