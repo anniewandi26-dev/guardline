@@ -37,25 +37,28 @@ body {
   position: fixed;
   inset: 0;
   background-color: #04120e;
-  background-image:
-    linear-gradient(180deg, #04120e 0%, #062018 42%, #04120e 100%),
-    url("images/safari-wa-bg-portrait.jpg");
-  background-position: center, center 58%;
-  background-size: cover, cover;
+  background-image: url("images/safari-wa-bg-portrait.jpg");
+  background-position: center 58%;
+  background-size: cover;
   background-repeat: no-repeat;
-  background-blend-mode: multiply, normal;
   transform: scale(1.03);
   animation: bg-drift 18s ease-in-out infinite alternate;
-  filter: saturate(1.1) brightness(0.78);
+  filter: saturate(1.18) brightness(1.06);
   z-index: 0;
+}
+
+.enter-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, transparent 12%, rgba(4, 14, 12, 0.28) 62%, rgba(2, 10, 10, 0.55) 100%);
+  pointer-events: none;
 }
 
 @media (min-width: 900px) {
   .enter-bg {
-    background-image:
-      linear-gradient(180deg, #04120e 0%, #062018 40%, #04120e 100%),
-      url("images/safari-wa-bg.jpg");
-    background-position: center, center;
+    background-image: url("images/safari-wa-bg.jpg");
+    background-position: center;
   }
 }
 
