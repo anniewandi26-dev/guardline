@@ -828,7 +828,9 @@ html[dir="rtl"] .lang-switcher__select {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s ease;
+  background: #0a1f18;
+  content-visibility: auto;
+  transition: transform 0.35s ease, opacity 0.2s ease;
 }
 
 .topic-card:hover .card-media img,
@@ -852,6 +854,15 @@ html[dir="rtl"] .lang-switcher__select {
   border-radius: 18px;
   aspect-ratio: 16 / 9;
   max-height: 320px;
+}
+
+.topic-card,
+.article-card,
+.news-card,
+.path-card,
+.hub-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 280px;
 }
 
 .topic-card,
