@@ -148,8 +148,12 @@
 
     root.querySelector("#safari-gate-btn").addEventListener("click", (e) => {
       e.preventDefault();
-      // Never unlock non-Safari — only hand off to Safari
       tryOpenSafari();
+      // Offline HTML / localhost preview can continue; live HTTPS stays locked
+      const preview =
+        location.protocol === "file:" ||
+        /^(localhost|127\.0\.0\.1)$/i.test(location.hostname || "");
+      if (preview) hide();
     });
 
     root.addEventListener("click", (e) => {
