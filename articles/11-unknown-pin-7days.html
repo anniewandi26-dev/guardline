@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#04120e" />
-  <meta name="description" content="盗号者可能抢先设置 PIN。说明短信码验证为何仍关键，不知 PIN 时如何按官方流程处理，以及等待期要做什么。" data-content="articles.11-unknown-pin-7days.excerpt" />
-  <title>遇到陌生两步验证 PIN：等待、踢人与重设策略 · GuardLine</title>
+  <meta name="description" content="A thief may be able to set a PIN first. Explain why SMS code verification is still critical, how to follow the official process when you don’t know your PIN, and what to do during the waiting period." data-content="articles.11-unknown-pin-7days.excerpt" />
+  <title>Encountering an unfamiliar 2-step verification PIN: Wait, kick, and reset your strategy · GuardLine</title>
   <script>
     (function () {
       if (/github\.io$/i.test(location.hostname)) {
@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1796286469647" />
-  <link rel="stylesheet" href="../safari-gate.css?v=1796286469647" />
+  <link rel="stylesheet" href="../styles.css?v=1796287910578" />
+  <link rel="stylesheet" href="../safari-gate.css?v=1796287910578" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -55,57 +55,55 @@
     
       <article class="article-layout">
         <figure class="card-media card-media--hero" aria-hidden="true"><img src="../images/covers/cover-recover.jpg" alt="" loading="lazy" width="800" height="450" /></figure>
-        <p class="eyebrow" data-content="articles.11-unknown-pin-7days.category">应急处理</p>
-        <h1 class="article-title" data-content="articles.11-unknown-pin-7days.title" data-page-title-content="articles.11-unknown-pin-7days.title">遇到陌生两步验证 PIN：等待、踢人与重设策略</h1>
+        <p class="eyebrow" data-content="articles.11-unknown-pin-7days.category">Emergency treatment</p>
+        <h1 class="article-title" data-content="articles.11-unknown-pin-7days.title" data-page-title-content="articles.11-unknown-pin-7days.title">Encountering an unfamiliar 2-step verification PIN: Wait, kick, and reset your strategy</h1>
         <div class="article-meta">
           <span class="tag" data-i18n="article.of" data-i18n-var-n="11" data-i18n-var-total="30">Article 11 / 30</span>
-          <span data-content="articles.11-unknown-pin-7days.read">13 分钟</span>
+          <span data-content="articles.11-unknown-pin-7days.read">13 minutes</span>
         </div>
         <div class="article-body">
-          <div data-content="articles.11-unknown-pin-7days.body" data-content-html>
-<p>两步验证本应是盾，却可能被攻击者抢先装在你的账号上，变成挡住你的墙。不少受害人在重新注册时发现：系统要输入两步验证 PIN，而自己从未设置——这说明有人曾控制该号码并启用了两步验证，甚至可能绑定了攻击者的恢复邮箱。</p>
-      <p>此时切忌慌乱寻找「代刷 PIN」服务；那是二次诈骗。公开资料中的官方逻辑是：<strong>短信/电话注册码</strong>证明你持有手机号；<strong>PIN</strong>是额外口令。两套体系要解决不同问题。</p>
+          <div data-content="articles.11-unknown-pin-7days.body" data-content-html><p>Two-step verification is supposed to be a shield, but it may be installed on your account by attackers and become a wall blocking you. When re-registering, many victims find that the system requires them to enter a two-step verification PIN, but they have never set it up - this means that someone has controlled the number and enabled two-step verification, or it may even have been bound to the attacker's recovery email.</p>
+      <p>At this time, be sure not to panic and look for a "PIN brushing" service; that is a secondary fraud. The official logic in public information is:<strong>SMS/phone registration code</strong>Prove you have a mobile phone number;<strong>PIN</strong>is an additional password. The two systems have to solve different problems.</p>
 
-      <h2>先分清两种「码」</h2>
+      <h2>Let’s first distinguish between the two types of “codes”</h2>
       <ul>
-        <li><strong>注册码：</strong>发送到手机的六位短信或语音码。输入后，通常会把其他设备上的非法会话挤下线。</li>
-        <li><strong>两步验证 PIN：</strong>你或攻击者早先设定的 6 位口令。若不知道且无法通过邮箱恢复，系统可能要求等待一段时间（常见公开描述为最长约 7 天）后再继续，以具体 App 提示为准。</li>
+        <li><strong>Registration code:</strong>A six-digit text message or voice code sent to a mobile phone. Once entered, illegal sessions on other devices are often pushed offline.</li>
+        <li><strong>2-Step Verification PIN:</strong>A 6-digit password set earlier by you or the attacker. If you do not know and cannot restore via email, the system may require you to wait for a period of time (a common public description is about 7 days at most) before continuing, subject to specific App prompts.</li>
       </ul>
-      <p>关键结论：<strong>不要因为卡在 PIN 就放弃输入注册码</strong>。先完成号码验证，往往已经能解除对方的即时操作权。</p>
+      <p>Key takeaways:<strong>Don’t give up on entering your registration code just because you’re stuck on your PIN</strong>. By completing the number verification first, you can often remove the other party's immediate operation rights.</p>
 
-      <h2>若记得自己的 PIN 与邮箱</h2>
+      <h2>If you remember your PIN and email</h2>
       <ol>
-        <li>正常输入 PIN；或通过邮箱走官方找回流程。</li>
-        <li>登录后立刻换新 PIN、换新恢复邮箱。</li>
-        <li>清关联设备，检查是否有异常群发残留。</li>
+        <li>Enter the PIN normally; or follow the official retrieval process via email.</li>
+        <li>Immediately change your PIN and recovery email after logging in.</li>
+        <li>Clear associated devices and check whether any abnormal group messages remain.</li>
       </ol>
 
-      <h2>若 PIN 完全陌生</h2>
+      <h2>If the PIN is completely unknown</h2>
       <ol>
-        <li>仍要完整走完注册码验证，把手机控制权抢回来。</li>
-        <li>按界面提示处理 PIN 等待或邮箱申诉；勿向陌生人透露注册码。</li>
-        <li>等待期间持续用短信/电话警告亲友：任何 WhatsApp 消息均不可信。</li>
-        <li>确认 SIM 未被再次换卡；邮箱主账户加固。</li>
-        <li>等待结束后第一时间登录，设置<strong>仅你知晓</strong>的新 PIN 与邮箱。</li>
+        <li>You still need to complete the registration code verification to regain control of your phone.</li>
+        <li>Follow the interface prompts to handle PIN waiting or email appeal; do not disclose the registration code to strangers.</li>
+        <li>While waiting, continue to send text messages/phone calls to warn family and friends: any WhatsApp messages cannot be trusted.</li>
+        <li>Confirm that the SIM card has not been changed again; strengthen the main email account.</li>
+        <li>Log in as soon as possible after waiting and set up<strong>Only you know</strong>new PIN and email address.</li>
       </ol>
-      <div class="callout"><p>等待七天很难熬，但这是官方风控的一部分。把这段时间用来止损通知与取证，比寻找「秒破 PIN」更靠谱。</p></div>
+      <div class="callout"><p>It’s hard to wait seven days, but it’s part of official risk control. It is more reliable to use this time to stop loss notifications and collect evidence than to find a "second-breaking PIN".</p></div>
 
-      <h2>重获控制后的强制动作</h2>
+      <h2>Forced actions after regaining control</h2>
       <ul>
-        <li>新 PIN + 可登陆的恢复邮箱；旧 PIN 作废。</li>
-        <li>关联设备清零复查；应用锁开启。</li>
-        <li>复盘最初如何失守，避免第 8 天又被恶意设 PIN。</li>
+        <li>New PIN + loginable recovery email; old PIN is invalid.</li>
+        <li>Clear and review associated devices; application lock is enabled.</li>
+        <li>Review how the account was initially lost to avoid malicious PIN setting on the 8th day.</li>
       </ul>
 
-      <h2>小结</h2>
-      <p>陌生 PIN 令人窒息，但路径仍在：注册码踢人、官方规则处理 PIN、等待期对外止血、回来后重建门禁。耐心与顺序，比捷径更安全。</p>
-<h2>如何陪伴等待期的家人</h2>
-      <p>七天等待对长辈尤其煎熬，子女应每日两次简短同步进度，强调「不要找黄牛」。同时帮长辈把重要联系人暂时迁移到电话短信，避免骗子继续冒充。可以在纸上写下官方 App 内的提示文案，防止他们误信聊天里的假客服。</p>
-      <p>等待结束后第一时间完成的不是发状态，而是改 PIN、改邮箱、清设备——顺序不能乱。</p>
-<h2>写给子女的协助要点</h2>
-      <p>若父母卡在陌生 PIN，子女应远程陪跑官方流程，而不是尝试「第三方便捷解锁」。帮助父母用短信联系老同事，说明暂时无法用 WhatsApp，以免诈骗延续。保留运营商、邮箱服务商的工单号，等待期结束后一次性加固，比零散改密更不易遗漏。</p>
-    </div>
-          <div class="article-nav"><a class="prev" href="10-recover-account.html">← <span data-content="articles.10-recover-account.title">账号被盗夺回全流程：按官方逻辑一步步做</span></a><a class="next" href="12-signs-of-compromise.html"><span data-content="articles.12-signs-of-compromise.title">账号异常信号大全：如何尽早发现被盗或被同步</span> →</a></div>
+      <h2>summary</h2>
+      <p>Unfamiliar PINs are suffocating, but the path is still there: kicking people with registration codes, dealing with PINs according to official rules, stopping the bleeding externally during the waiting period, and rebuilding access control after returning. Patience and sequence are safer than shortcuts.</p>
+<h2>How to accompany family members during the waiting period</h2>
+      <p>The seven-day wait is especially torturous for the elders. Children should briefly synchronize the progress twice a day and emphasize "don't look for scalpers." At the same time, we help elders temporarily migrate their important contacts to phone messages to prevent scammers from continuing to impersonate them. You can write the prompt copy in the official app on paper to prevent them from mistaking the fake customer service in the chat.</p>
+      <p>The first thing to complete after waiting is not to send the status, but to change the PIN, change the email, and clean the device - the order cannot be messed up.</p>
+<h2>Tips for Helping Your Children</h2>
+      <p>If parents are stuck with an unfamiliar PIN, their children should accompany them through the official process remotely instead of trying "third-party convenient unlocking". Help parents contact old colleagues through text messages and explain that WhatsApp is temporarily unavailable to prevent the scam from continuing. Keep the work order number of the operator and mailbox service provider, and reinforce it once after the waiting period is over, which is less likely to be missed than sporadic encryption changes.</p></div>
+          <div class="article-nav"><a class="prev" href="10-recover-account.html">← <span data-content="articles.10-recover-account.title">The whole process of recovering an account after being stolen: follow the official logic step by step</span></a><a class="next" href="12-signs-of-compromise.html"><span data-content="articles.12-signs-of-compromise.title">A complete collection of abnormal account signals: How to detect theft or synchronization as early as possible</span> →</a></div>
         </div>
       </article>
     
@@ -122,12 +120,12 @@
       <p class="site-footer__copy" data-i18n="footer.copy" data-i18n-var-year="2026">© <span data-year></span> GuardLine</p>
     </div>
   </footer>
-  <script src="../locales.js?v=1796286469647"></script>
-  <script src="../i18n.js?v=1796286469647"></script>
-  <script src="../safari-gate.js?v=1796286469647"></script>
-  <script src="../script.js?v=1796286469647"></script>
-  <script src="../content-locales.js?v=1796286469647" defer></script>
-  <script src="../news-meta-locales.js?v=1796286469647" defer></script>
+  <script src="../locales.js?v=1796287910578"></script>
+  <script src="../i18n.js?v=1796287910578"></script>
+  <script src="../safari-gate.js?v=1796287910578"></script>
+  <script src="../script.js?v=1796287910578"></script>
+  <script src="../content-locales.js?v=1796287910578" defer></script>
+  <script src="../news-meta-locales.js?v=1796287910578" defer></script>
   <script>
     // Apply article/news/tool copy once heavy packs finish (keeps first paint fast).
     (function () {
