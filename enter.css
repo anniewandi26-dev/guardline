@@ -317,16 +317,89 @@ body {
 
 .enter-hint {
   margin: 0.7rem 0 0;
-  font-size: 0.82rem;
-  color: rgba(232, 245, 239, 0.55);
+  font-size: 0.8rem;
+  color: #9ecbb5;
   text-align: center;
   width: 100%;
+}
+
+.enter-card {
+  width: min(100%, 300px);
+  margin: 1.35rem auto 0;
+  padding: 0.85rem 0.8rem 0.75rem;
+  border-radius: 16px;
+  text-align: center;
+  color: #f4fff8;
+  background: linear-gradient(165deg, #245c48 0%, #0c3028 52%, #082024 100%);
+  border: 1.5px solid #d6ffe8;
+  box-shadow:
+    0 0 0 1px #25d366,
+    0 0 24px rgba(37, 211, 102, 0.55),
+    0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+.enter-card__lead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(186, 255, 220, 0.35);
+}
+
+.enter-card__points {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  text-align: left;
+}
+
+.enter-card__points li {
+  position: relative;
+  margin: 0;
+  padding: 0.42rem 0.55rem 0.42rem 1.55rem;
+  border-radius: 9px;
+  background: #14553a;
+  border: 1px solid #4ea87f;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #f7fff9;
+  font-weight: 600;
+}
+
+.enter-card__points li::before {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #e9fff3, #25d366);
+  box-shadow: 0 0 10px rgba(125, 255, 176, 0.95);
+}
+
+.enter-card__meta {
+  margin: 0.55rem 0 0;
+  padding: 0.45rem 0.55rem;
+  border-radius: 10px;
+  background: #14553a;
+  border: 1px solid #3d8a6c;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: #d4f0e0;
+  font-weight: 600;
 }
 
 .enter-lead {
   margin: 1.6rem 0 0;
   max-width: 32rem;
-  color: rgba(236, 248, 242, 0.92);
+  color: #ecf5ef;
   font-size: clamp(0.95rem, 2.5vw, 1.08rem);
   line-height: 1.65;
   font-weight: 500;
