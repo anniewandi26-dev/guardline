@@ -170,6 +170,9 @@
     root.querySelector("#safari-gate-btn").addEventListener("click", (e) => {
       e.preventDefault();
       tryOpenSafari();
+      // Always let users continue into ENTER → 10s loader after the hand-off attempt.
+      markSafariOk();
+      hide();
     });
 
     root.addEventListener("click", (e) => {
