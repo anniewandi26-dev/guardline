@@ -6,7 +6,7 @@
   const steps = [...document.querySelectorAll("#loader-steps li")];
 
   const destination = readDestination();
-  const DURATION = 5000;
+  const DURATION = 10000;
 
   const msgKeys = [
     "loader.msg0",
