@@ -295,29 +295,22 @@ a:hover {
   color: var(--jade);
 }
 
-.lang-switcher,
-.lang-switcher--header,
-.lang-switcher--dock,
-.lang-switcher--float,
-[data-lang-switcher] {
-  display: none !important;
-}
-
 .lang-switcher {
-  display: none !important;
+  display: flex;
   align-items: center;
-  margin-left: 0.75rem;
+  margin-left: auto;
   flex-shrink: 0;
 }
 
-/* Header-mounted native <select> — OS picker, no float overlay */
+/* Header slot between brand and hamburger */
 .lang-switcher--header {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-left: 0.65rem;
-  margin-right: 0.25rem;
-  flex-shrink: 0;
+  gap: 0.35rem;
+  margin-left: auto;
+  margin-right: 0.15rem;
+  flex-shrink: 1;
+  min-width: 0;
   position: relative;
   z-index: 60;
   pointer-events: auto !important;
@@ -325,42 +318,38 @@ a:hover {
 
 .lang-switcher__label {
   display: none;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--ink-soft);
-  white-space: nowrap;
 }
 
 .lang-switcher__select {
   appearance: none;
   -webkit-appearance: none;
-  border: 2px solid rgba(37, 211, 102, 0.55);
-  background: #0b241c
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237dffb0' d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
-    no-repeat right 0.7rem center / 0.75rem;
-  color: #f4fff8;
+  border: 1.5px solid rgba(63, 208, 255, 0.45);
+  background: #0c1a2f
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23b6ff2e' d='M1 1l5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 0.65rem center / 0.7rem;
+  color: #e8f7ff;
   border-radius: 12px;
-  padding: 0.55rem 2rem 0.55rem 0.75rem;
+  padding: 0.5rem 1.85rem 0.5rem 0.7rem;
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  min-height: 2.75rem;
-  min-width: 7.5rem;
-  max-width: 42vw;
+  min-height: 2.55rem;
+  min-width: 6.8rem;
+  max-width: min(46vw, 11rem);
   cursor: pointer;
   pointer-events: auto !important;
   touch-action: manipulation;
-  box-shadow: 0 0 14px rgba(37, 211, 102, 0.2);
+  box-shadow: 0 0 14px rgba(63, 208, 255, 0.18);
 }
 
 .lang-switcher__select:focus {
-  outline: 2px solid rgba(125, 255, 176, 0.65);
+  outline: 2px solid rgba(182, 255, 46, 0.55);
   outline-offset: 2px;
 }
 
 .lang-switcher__select option {
-  background: #0b241c;
-  color: #f4fff8;
+  background: #0c1a2f;
+  color: #e8f7ff;
 }
 
 .lang-switcher--dock {
