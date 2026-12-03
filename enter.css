@@ -23,14 +23,18 @@ body {
 
 .enter-body {
   min-height: 100vh;
+  min-height: 100dvh;
   min-width: 0;
   width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
   color: var(--foam);
   font-family: var(--font-body);
   overflow-x: hidden;
   position: relative;
   background: #04120e;
   -webkit-text-size-adjust: 100%;
+  box-shadow: 0 0 0 1px #143528;
 }
 
 .enter-bg {
@@ -151,16 +155,17 @@ body {
 .enter-stage {
   position: relative;
   z-index: 2;
-  width: min(calc(100% - 2rem), 640px);
+  width: calc(100% - 1.6rem);
   max-width: 100%;
   margin: 0 auto;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 3rem 0 3.5rem;
+  padding: 2.2rem 0 2.8rem;
   animation: rise 0.9s ease both;
 }
 
