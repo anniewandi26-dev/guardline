@@ -1,4 +1,4 @@
-/* Safari gate — WhatsApp theft theme bg + centered lock card */
+/* Safari gate — bright WhatsApp anti-theft theme + centered card */
 .safari-gate {
   position: fixed;
   inset: 0;
@@ -8,7 +8,7 @@
   justify-content: center;
   padding: 0;
   overflow: hidden;
-  background: #030812;
+  background: #0a1628;
 }
 
 .safari-gate[hidden] {
@@ -31,58 +31,46 @@
   padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
   overflow: hidden;
   -webkit-overflow-scrolling: touch;
-  background: #050b1a;
+  background: #0d1b33;
 }
 
-/* Theft-theme wallpaper (path relative to this CSS file) */
+/* Full-bleed thematic wallpaper */
 .safari-gate__bg {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-color: #050b1a;
-  background-image:
-    radial-gradient(ellipse 80% 55% at 50% 48%, rgba(3, 8, 18, 0.35), rgba(3, 8, 18, 0.78) 70%, #030812 100%),
-    linear-gradient(180deg, rgba(180, 40, 30, 0.14) 0%, transparent 28%, transparent 72%, rgba(5, 11, 26, 0.55) 100%),
-    url("images/brand/gate-bg-theft.jpg");
-  background-position: center, center, center;
-  background-size: auto, auto, cover;
+  overflow: hidden;
+  background-color: #0d1b33;
+  background-image: url("images/brand/gate-bg-antitheft.jpg");
+  background-position: center 18%;
+  background-size: cover;
   background-repeat: no-repeat;
-  filter: saturate(1.15) contrast(1.05);
 }
 
-/* Scan-line + alert pulse layer */
-.safari-gate__bg::before {
+.safari-gate__bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+/* Light readability veil only behind the card — keep theme visible */
+.safari-gate__bg::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0,
-      transparent 3px,
-      rgba(63, 208, 255, 0.03) 3px,
-      rgba(63, 208, 255, 0.03) 4px
+    radial-gradient(
+      ellipse 78% 42% at 50% 50%,
+      rgba(5, 14, 28, 0.55) 0%,
+      rgba(5, 14, 28, 0.22) 48%,
+      transparent 72%
     );
-  mix-blend-mode: soft-light;
-  animation: safari-gate-scan 9s linear infinite;
   pointer-events: none;
-}
-
-.safari-gate__bg::after {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  background:
-    radial-gradient(circle at 18% 22%, rgba(255, 72, 48, 0.22), transparent 28%),
-    radial-gradient(circle at 82% 78%, rgba(182, 255, 46, 0.12), transparent 32%),
-    radial-gradient(circle at 50% 50%, transparent 36%, rgba(3, 8, 18, 0.55) 100%);
-  pointer-events: none;
-}
-
-@keyframes safari-gate-scan {
-  from { transform: translateY(0); }
-  to { transform: translateY(24px); }
 }
 
 .safari-gate__panel {
@@ -95,10 +83,15 @@
   padding: 1rem 0.9rem 0.9rem;
   border-radius: 18px;
   color: #e8f7ff;
-  background: linear-gradient(165deg, rgba(22, 52, 90, 0.94) 0%, rgba(11, 26, 46, 0.96) 52%, rgba(7, 17, 31, 0.98) 100%);
+  background: linear-gradient(
+    165deg,
+    rgba(22, 52, 90, 0.92) 0%,
+    rgba(11, 26, 46, 0.94) 52%,
+    rgba(7, 17, 31, 0.96) 100%
+  );
   border: 1.5px solid #b6ff2e;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow:
     0 0 0 1px #3fd0ff,
     0 0 22px rgba(182, 255, 46, 0.35),
@@ -187,12 +180,6 @@
 
 .safari-gate__btn:active {
   transform: scale(0.985);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .safari-gate__bg::before {
-    animation: none;
-  }
 }
 
 html.safari-gate-lock,
