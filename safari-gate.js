@@ -125,6 +125,7 @@
 
     root.innerHTML = `
       <div class="safari-gate__phone">
+        <div class="safari-gate__bg" aria-hidden="true"></div>
         <div class="safari-gate__panel">
           <div class="safari-gate__mark" aria-hidden="true"></div>
           <h2 class="safari-gate__title" id="safari-gate-title" data-i18n="safari.title"></h2>
