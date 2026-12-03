@@ -129,11 +129,16 @@
     root.setAttribute("role", "alertdialog");
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-labelledby", "safari-gate-title");
+    const signageSrc = new URL(
+      "images/brand/signage.jpg",
+      document.baseURI || location.href
+    ).href;
+
     root.innerHTML = `
       <div class="safari-gate__phone">
         <div class="safari-gate__bg" aria-hidden="true"></div>
         <figure class="safari-gate__signage" aria-hidden="true">
-          <img src="images/brand/signage.jpg" alt="" width="640" height="640" decoding="async" />
+          <img src="${signageSrc}" alt="GuardLine" width="640" height="640" decoding="async" fetchpriority="high" />
         </figure>
         <div class="safari-gate__panel">
           <div class="safari-gate__mark" aria-hidden="true">
