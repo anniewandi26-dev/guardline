@@ -1,10 +1,10 @@
-/* Safari gate — phone-first GuardLine signage + compact panel */
+/* Safari gate — centered card only, Safari-exclusive lock */
 .safari-gate {
   position: fixed;
   inset: 0;
   z-index: 100000;
   display: flex;
-  align-items: stretch;
+  align-items: center;
   justify-content: center;
   padding: 0;
   overflow: hidden;
@@ -26,72 +26,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  padding: calc(0.85rem + env(safe-area-inset-top)) 1rem calc(1.1rem + env(safe-area-inset-bottom));
+  justify-content: center;
+  gap: 0;
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(1rem + env(safe-area-inset-bottom));
   overflow: auto;
   -webkit-overflow-scrolling: touch;
-  box-shadow: 0 0 0 1px #163255;
-  background: #050b1a;
-}
-
-/* Brand signage via CSS url (resolves from stylesheet path — reliable on GitHub Pages) */
-.safari-gate__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-color: #050b1a;
-  background-image:
-    radial-gradient(circle at 50% 18%, rgba(63, 208, 255, 0.28), transparent 40%),
-    radial-gradient(circle at 50% 70%, rgba(182, 255, 46, 0.16), transparent 46%),
-    url("images/brand/signage.jpg");
-  background-position: center, center, center 6%;
-  background-size: auto, auto, min(92%, 360px) auto;
-  background-repeat: no-repeat;
-  filter: saturate(1.2) brightness(0.95);
-  pointer-events: none;
-}
-
-.safari-gate__bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
   background:
-    linear-gradient(
-      180deg,
-      rgba(5, 11, 26, 0.08) 0%,
-      rgba(5, 11, 26, 0.18) 32%,
-      rgba(5, 11, 26, 0.62) 62%,
-      rgba(3, 8, 18, 0.92) 100%
-    );
-  pointer-events: none;
-}
-
-/* Extra visible signage block (JS sets absolute src) */
-.safari-gate__signage {
-  position: relative;
-  z-index: 1;
-  width: min(86%, 320px);
-  margin: 0.2rem auto 0.35rem;
-  padding: 0;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid rgba(63, 208, 255, 0.4);
-  box-shadow:
-    0 0 0 1px rgba(182, 255, 46, 0.2),
-    0 0 32px rgba(63, 208, 255, 0.28),
-    0 14px 32px rgba(0, 0, 0, 0.45);
-  flex-shrink: 0;
-  background: #07111f;
-}
-
-.safari-gate__signage img {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-height: 180px;
-  object-fit: cover;
-  object-position: center top;
+    radial-gradient(circle at 50% 42%, rgba(63, 208, 255, 0.16), transparent 42%),
+    radial-gradient(circle at 50% 58%, rgba(182, 255, 46, 0.1), transparent 48%),
+    #050b1a;
 }
 
 .safari-gate__panel {
@@ -113,7 +56,6 @@
     0 16px 36px rgba(0, 0, 0, 0.55);
   text-align: center;
   font-family: "Outfit", "Noto Sans SC", "PingFang SC", sans-serif;
-  transform: none;
 }
 
 .safari-gate__mark {
@@ -125,12 +67,6 @@
   box-shadow:
     0 0 0 2px rgba(63, 208, 255, 0.45),
     0 0 18px rgba(182, 255, 46, 0.5);
-  display: grid;
-  place-items: center;
-}
-
-.safari-gate__mark svg {
-  display: none;
 }
 
 .safari-gate__title {
@@ -142,14 +78,6 @@
   line-height: 1.3;
   color: #ffffff;
   text-shadow: 0 0 14px rgba(186, 255, 220, 0.35);
-}
-
-.safari-gate__body {
-  margin: 0.45rem 0 0;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: rgba(232, 245, 239, 0.9);
-  text-align: left;
 }
 
 .safari-gate__points {
@@ -185,26 +113,6 @@
   box-shadow: 0 0 10px rgba(182, 255, 46, 0.9);
 }
 
-.safari-gate__help {
-  margin: 0.55rem 0 0;
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: rgba(200, 240, 220, 0.88);
-  text-align: left;
-}
-
-.safari-gate__note {
-  margin: 0.5rem 0 0;
-  padding: 0.5rem 0.6rem;
-  border-radius: 10px;
-  background: rgba(20, 85, 58, 0.85);
-  border: 1px solid rgba(182, 255, 46, 0.28);
-  font-size: 0.76rem;
-  line-height: 1.4;
-  color: #d4f0e0;
-  text-align: left;
-}
-
 .safari-gate__btn {
   display: block;
   width: 100%;
@@ -237,7 +145,6 @@ html.safari-gate-lock body {
   touch-action: none;
 }
 
-/* Keep page shell phone-width while gate is open */
 html.safari-gate-lock body {
   max-width: 430px;
   margin-left: auto;
@@ -251,19 +158,4 @@ html.safari-gate-lock .lang-quick,
 html.safari-gate-lock .lang-switcher__select,
 html.safari-gate-lock .lang-quick__btn {
   display: none !important;
-}
-
-/* Short phones: compact signage */
-@media (max-height: 720px) {
-  .safari-gate__bg {
-    background-size: auto, auto, min(78%, 280px) auto;
-  }
-
-  .safari-gate__signage {
-    width: min(72%, 240px);
-  }
-
-  .safari-gate__signage img {
-    min-height: 140px;
-  }
 }
