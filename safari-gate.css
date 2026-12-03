@@ -47,10 +47,10 @@
 .safari-gate__panel {
   position: relative;
   z-index: 1;
-  width: min(84%, 248px);
+  width: min(88%, 300px);
   margin: auto;
-  padding: 0.65rem 0.62rem 0.58rem;
-  border-radius: 14px;
+  padding: 0.85rem 0.8rem 0.75rem;
+  border-radius: 16px;
   color: #f4fff8;
   background: linear-gradient(165deg, #245c48 0%, #0c3028 52%, #082024 100%);
   border: 1.5px solid #d6ffe8;
