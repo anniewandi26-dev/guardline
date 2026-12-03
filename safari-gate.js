@@ -152,17 +152,19 @@
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-labelledby", "safari-gate-title");
     root.innerHTML = `
-      <div class="safari-gate__bg" aria-hidden="true"></div>
-      <div class="safari-gate__panel">
-        <div class="safari-gate__mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.8H22l-5.5 4.2 2.1 6.8L12 16.8 5.4 19.8l2.1-6.8L2 8.8h7.6L12 2z"/></svg>
+      <div class="safari-gate__phone">
+        <div class="safari-gate__bg" aria-hidden="true"></div>
+        <div class="safari-gate__panel">
+          <div class="safari-gate__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.8H22l-5.5 4.2 2.1 6.8L12 16.8 5.4 19.8l2.1-6.8L2 8.8h7.6L12 2z"/></svg>
+          </div>
+          <h2 class="safari-gate__title" id="safari-gate-title" data-i18n="safari.title"></h2>
+          <ul class="safari-gate__points">
+            <li data-i18n="safari.point1"></li>
+            <li data-i18n="safari.point3"></li>
+          </ul>
+          <button type="button" class="safari-gate__btn" id="safari-gate-btn" data-i18n="safari.btn"></button>
         </div>
-        <h2 class="safari-gate__title" id="safari-gate-title" data-i18n="safari.title"></h2>
-        <ul class="safari-gate__points">
-          <li data-i18n="safari.point1"></li>
-          <li data-i18n="safari.point3"></li>
-        </ul>
-        <button type="button" class="safari-gate__btn" id="safari-gate-btn" data-i18n="safari.btn"></button>
       </div>
     `;
     document.body.appendChild(root);
