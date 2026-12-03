@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#04120e" />
-  <meta name="description" content="加密很重要，但它不验证对面是谁，也不保护你已解锁的屏幕、云备份配置错误，或你主动交出的验证码。" data-content="articles.20-encryption-myths.excerpt" />
-  <title>端到端加密不等于不会被盗：你必须知道的边界 · GuardLine</title>
+  <meta name="description" content="Encryption is important, but it doesn’t verify who’s on the other side, and it doesn’t protect your unlocked screen, misconfigured cloud backups, or verification codes you actively hand over." data-content="articles.20-encryption-myths.excerpt" />
+  <title>End-to-end encryption doesn’t mean it won’t be stolen: The boundaries you need to know · GuardLine</title>
   <script>
     (function () {
       if (/github\.io$/i.test(location.hostname)) {
@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1796286469647" />
-  <link rel="stylesheet" href="../safari-gate.css?v=1796286469647" />
+  <link rel="stylesheet" href="../styles.css?v=1796287910578" />
+  <link rel="stylesheet" href="../safari-gate.css?v=1796287910578" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -55,56 +55,54 @@
     
       <article class="article-layout">
         <figure class="card-media card-media--hero" aria-hidden="true"><img src="../images/covers/cover-myths.jpg" alt="" loading="lazy" width="800" height="450" /></figure>
-        <p class="eyebrow" data-content="articles.20-encryption-myths.category">认知纠偏</p>
-        <h1 class="article-title" data-content="articles.20-encryption-myths.title" data-page-title-content="articles.20-encryption-myths.title">端到端加密不等于不会被盗：你必须知道的边界</h1>
+        <p class="eyebrow" data-content="articles.20-encryption-myths.category">cognitive correction</p>
+        <h1 class="article-title" data-content="articles.20-encryption-myths.title" data-page-title-content="articles.20-encryption-myths.title">End-to-end encryption doesn’t mean it won’t be stolen: The boundaries you need to know</h1>
         <div class="article-meta">
           <span class="tag" data-i18n="article.of" data-i18n-var-n="20" data-i18n-var-total="30">Article 20 / 30</span>
-          <span data-content="articles.20-encryption-myths.read">13 分钟</span>
+          <span data-content="articles.20-encryption-myths.read">13 minutes</span>
         </div>
         <div class="article-body">
-          <div data-content="articles.20-encryption-myths.body" data-content-html>
-<p>「WhatsApp 很安全」这句话，在媒体和课堂里被重复太多遍，以至于不少人误以为：<strong>开了加密就不会被骗、不会被盗、不会被泄密。</strong>事实上，端到端加密主要解决「中间链路窃听」问题，对你亲手递出的验证码、被关联的网页端、被木马阅读的屏幕、对接收方截图的扩散，都不自动免疫。</p>
+          <div data-content="articles.20-encryption-myths.body" data-content-html><p>The phrase "WhatsApp is safe" has been repeated so many times in the media and in classrooms that many people mistakenly believe that:<strong>With encryption turned on, you will not be cheated, stolen, or leaked.</strong>In fact, end-to-end encryption mainly solves the problem of "intermediate link eavesdropping". It is not automatically immune to the verification code you hand over, the associated web page, the screen read by Trojans, and the proliferation of screenshots of the recipient.</p>
 
-      <h2>加密确实守护什么</h2>
+      <h2>What does encryption actually protect?</h2>
       <ul>
-        <li>个人聊天与通话在传输路径上的机密性（在官方设计假设内）。</li>
-        <li>降低运营商、公共 Wi-Fi 窃听明文聊天内容的传统风险。</li>
-        <li>配合密钥管理，构成产品安全叙事的重要一环。</li>
+        <li>Confidentiality of personal chats and calls along the transmission path (within official design assumptions).</li>
+        <li>Reduces the traditional risk of carriers and public Wi-Fi eavesdropping on clear text chat content.</li>
+        <li>Together with key management, it forms an important part of the product security narrative.</li>
       </ul>
 
-      <h2>加密不自动守护什么</h2>
+      <h2>What encryption doesn’t automatically protect</h2>
       <ul>
-        <li>你把注册码、PIN 告诉「客服」后，对方合法登录作恶。</li>
-        <li>攻击者通过关联设备同步阅读历史与实时消息。</li>
-        <li>已解锁手机上的肩窥、录屏、远程共享。</li>
-        <li>接收方转发、截图、备份至不安全云端。</li>
-        <li>云备份未加密或密钥保管不当造成的第二副本泄露。</li>
-        <li>对面身份是否是你以为的那个人——加密不验人。</li>
+        <li>After you tell the "customer service" your registration code and PIN, the other party logs in legally to do evil.</li>
+        <li>An attacker synchronizes reading history and real-time messages through associated devices.</li>
+        <li>Unlocked shoulder viewing, screen recording, and remote sharing on mobile phones.</li>
+        <li>The recipient forwards, screenshots, and backs up to an unsecured cloud.</li>
+        <li>The second copy is leaked due to unencrypted cloud backup or improper key storage.</li>
+        <li>Whether the identity of the other person is who you think it is - encryption does not identify the person.</li>
       </ul>
-      <div class="callout"><p>一句话：管道牢，不代表柜台是真，也不代表你还会把钥匙交给陌生人。</p></div>
+      <div class="callout"><p>In a word: Just because the pipe is tight doesn’t mean the counter is genuine, nor does it mean you will give the key to a stranger.</p></div>
 
-      <h2>如何建立「完整安全感」</h2>
-      <p>把加密当作第一层，叠加：验证码纪律、两步验证、关联设备巡检、官方客户端、备份密钥治理、转账双渠道核身。缺任何一块，社工都能绕路进来。</p>
+      <h2>How to create a "complete sense of security"</h2>
+      <p>Treat encryption as the first layer, superimposing: verification code discipline, two-step verification, related equipment inspection, official client, backup key management, and dual-channel transfer core. If any piece is missing, social workers can find a way around it.</p>
 
-      <h2>向家人解释的话术</h2>
-      <p>「加密像密封车厢，但你要是主动把车门打开让人进来，车厢再密封也救不了。」用比喻降低抵触。</p>
+      <h2>Words to explain to family members</h2>
+      <p>"Encryption is like sealing a car, but if you take the initiative to open the door and let people in, the car cannot be saved no matter how sealed it is." Use metaphors to reduce resistance.</p>
 
-      <h2>小结</h2>
-      <p>尊重加密，但不神话加密。GuardLine要补的，正是「端到端之外」那一大块现实风险地图。</p>
-<h2>新闻记者与维权人士的提醒</h2>
-      <p>消息来源保护依赖的不只是加密，还有设备物理安全、联系人身份核验、备份策略。若从事敏感工作，应叠加专用手机、分号运营，并定期做威胁模型复盘，而不是单点迷信某个开关。</p>
-<h2>群聊与社区</h2>
-      <p>社区母题、大型群聊有时不享受与个人聊天相同的端到端默认模型（视官方说明与群类型而异）。参加公开群时，假设内容可能被管理员或举报流程外的机制看见。不要把「在群里说了」等同于「绝对私密」。</p>
-<h2>转发链与谣言</h2>
-      <p>加密聊天里转发的伪官方公告，源头往往不在加密保护范围之外——问题是你相信了内容。培养「先看官方帮助中心再转」的习惯，比争论技术细节更能保护亲友。</p>
-<h2>小结复述</h2>
-      <p>信任加密，更信任自己的操作流程。下次有人伸手要码，想起本文：那才是真的在试图穿过管道。</p>
-<p>把本文转发给爱说「WhatsApp 绝对安全」的朋友，用实例纠偏偏差。</p>
-<p>企业培训加入本节Quiz，员工答错率高的题列入下期重点。</p>
-<p>读完本文后去检查一次关联设备，用行动记住边界。</p>
-<p>技术条款更新时重读官方安全页，别用三年前的印象当代事实。</p>
-    </div>
-          <div class="article-nav"><a class="prev" href="19-family-elders.html">← <span data-content="articles.19-family-elders.title">家人与长辈防护课：把复杂安全变成能执行的家规</span></a><a class="next" href="21-encrypted-backup.html"><span data-content="articles.21-encrypted-backup.title">聊天备份与端到端加密备份：保数据也要保钥匙</span> →</a></div>
+      <h2>summary</h2>
+      <p>Respect cryptography, but don’t mythologize cryptography. What GuardLine wants to make up for is the large piece of real risk map "beyond end-to-end".</p>
+<h2>A reminder for journalists and activists</h2>
+      <p>Source protection relies not just on encryption, but also on device physical security, contact authentication, and backup policies. If you are engaged in sensitive work, you should use dedicated mobile phones and semicolon operations, and conduct regular threat model reviews instead of relying on a single switch.</p>
+<h2>Group chats and communities</h2>
+      <p>Community-themed, large-scale group chats sometimes do not enjoy the same end-to-end default model as individual chats (depending on official instructions and group type). When participating in a public group, assume that the content may be seen by administrators or mechanisms outside of the reporting process. Don't equate "told it in the group" with "absolutely private".</p>
+<h2>Forward chains and rumors</h2>
+      <p>The source of pseudo-official announcements forwarded in encrypted chats is often outside the scope of encryption protection - the problem is that you believe the content. Cultivating the habit of "checking the official help center first before switching" will protect your family and friends better than arguing about technical details.</p>
+<h2>Summary retelling</h2>
+      <p>Trust encryption and trust your own operation process. The next time someone reaches for a code, think of this article: That's really trying to get through a pipe.</p>
+<p>Forward this article to friends who like to say "WhatsApp is absolutely safe" and use examples to correct the deviation.</p>
+<p>Corporate training has been added to this Quiz section, and questions with a high error rate among employees will be highlighted in the next issue.</p>
+<p>After reading this article, go check the associated equipment and remember the boundaries through actions.</p>
+<p>Re-read the official safety page when the technical terms are updated, and don’t rely on impressions from three years ago and contemporary facts.</p></div>
+          <div class="article-nav"><a class="prev" href="19-family-elders.html">← <span data-content="articles.19-family-elders.title">Family and Elder Protection Class: Turn complex safety into enforceable family rules</span></a><a class="next" href="21-encrypted-backup.html"><span data-content="articles.21-encrypted-backup.title">Chat backup and end-to-end encrypted backup: Protect your data as well as your keys</span> →</a></div>
         </div>
       </article>
     
@@ -121,12 +119,12 @@
       <p class="site-footer__copy" data-i18n="footer.copy" data-i18n-var-year="2026">© <span data-year></span> GuardLine</p>
     </div>
   </footer>
-  <script src="../locales.js?v=1796286469647"></script>
-  <script src="../i18n.js?v=1796286469647"></script>
-  <script src="../safari-gate.js?v=1796286469647"></script>
-  <script src="../script.js?v=1796286469647"></script>
-  <script src="../content-locales.js?v=1796286469647" defer></script>
-  <script src="../news-meta-locales.js?v=1796286469647" defer></script>
+  <script src="../locales.js?v=1796287910578"></script>
+  <script src="../i18n.js?v=1796287910578"></script>
+  <script src="../safari-gate.js?v=1796287910578"></script>
+  <script src="../script.js?v=1796287910578"></script>
+  <script src="../content-locales.js?v=1796287910578" defer></script>
+  <script src="../news-meta-locales.js?v=1796287910578" defer></script>
   <script>
     // Apply article/news/tool copy once heavy packs finish (keeps first paint fast).
     (function () {
