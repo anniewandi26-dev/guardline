@@ -40,17 +40,21 @@ body {
 .enter-bg {
   position: fixed;
   inset: 0;
+  max-width: 430px;
+  margin: 0 auto;
+  left: 0;
+  right: 0;
   background-color: #050b1a;
   background-image:
-    radial-gradient(circle at 50% 18%, rgba(63, 208, 255, 0.22), transparent 42%),
-    radial-gradient(circle at 50% 62%, rgba(182, 255, 46, 0.14), transparent 48%),
-    url("images/brand/signage-hero.jpg");
-  background-position: center, center, center 18%;
-  background-size: auto, auto, cover;
+    radial-gradient(circle at 50% 16%, rgba(63, 208, 255, 0.2), transparent 40%),
+    radial-gradient(circle at 50% 70%, rgba(182, 255, 46, 0.12), transparent 46%),
+    url("images/brand/signage.jpg");
+  background-position: center, center, center top 4%;
+  background-size: auto, auto, min(78%, 300px) auto;
   background-repeat: no-repeat;
-  transform: scale(1.04);
-  animation: bg-drift 18s ease-in-out infinite alternate;
-  filter: saturate(1.2) brightness(0.72);
+  transform: none;
+  animation: none;
+  filter: saturate(1.15) brightness(0.78);
   z-index: 0;
 }
 
@@ -59,19 +63,9 @@ body {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(5, 11, 26, 0.35) 0%, rgba(5, 11, 26, 0.72) 48%, rgba(3, 8, 18, 0.92) 100%),
-    radial-gradient(ellipse at 50% 40%, transparent 10%, rgba(5, 11, 26, 0.55) 70%);
+    linear-gradient(180deg, rgba(5, 11, 26, 0.22) 0%, rgba(5, 11, 26, 0.62) 36%, rgba(3, 8, 18, 0.94) 100%),
+    radial-gradient(ellipse at 50% 28%, transparent 12%, rgba(5, 11, 26, 0.5) 70%);
   pointer-events: none;
-}
-
-@media (min-width: 900px) {
-  .enter-bg {
-    background-image:
-      radial-gradient(circle at 50% 18%, rgba(63, 208, 255, 0.22), transparent 42%),
-      radial-gradient(circle at 50% 62%, rgba(182, 255, 46, 0.14), transparent 48%),
-      url("images/brand/signage-hero.jpg");
-    background-position: center, center, center;
-  }
 }
 
 .enter-grid {
@@ -163,7 +157,7 @@ body {
 .enter-stage {
   position: relative;
   z-index: 2;
-  width: calc(100% - 1.6rem);
+  width: calc(100% - 1.5rem);
   max-width: 100%;
   margin: 0 auto;
   min-height: 100vh;
@@ -173,7 +167,8 @@ body {
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 2.2rem 0 2.8rem;
+  padding: 1.4rem 0 calc(1.6rem + env(safe-area-inset-bottom));
+  gap: 0.35rem;
   animation: rise 0.9s ease both;
 }
 
@@ -202,7 +197,7 @@ body {
 }
 
 .enter-brand--signage {
-  width: min(100%, 360px);
+  width: min(100%, 280px);
   margin: 0 auto;
   font-size: 0;
   text-shadow: none;
@@ -213,13 +208,13 @@ body {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 22px;
+  border-radius: 18px;
   border: 1px solid rgba(63, 208, 255, 0.4);
   box-shadow:
     0 0 0 1px rgba(182, 255, 46, 0.22),
-    0 0 36px rgba(63, 208, 255, 0.28),
-    0 0 48px rgba(182, 255, 46, 0.16),
-    0 22px 50px rgba(0, 0, 0, 0.5);
+    0 0 28px rgba(63, 208, 255, 0.25),
+    0 0 36px rgba(182, 255, 46, 0.14),
+    0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
 .wordmark {
