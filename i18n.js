@@ -141,7 +141,11 @@
         return;
       }
       if (el.hasAttribute("data-content-html")) {
-        el.innerHTML = String(value);
+        // Keep copy only — strip outbound http(s) anchors from article/news HTML.
+        el.innerHTML = String(value).replace(
+          /<a\b[^>]*href\s*=\s*["']https?:\/\/[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi,
+          "$1"
+        );
       } else {
         el.textContent = String(value);
       }
