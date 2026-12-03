@@ -123,9 +123,16 @@
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-labelledby", "safari-gate-title");
 
+    const bgSrc = new URL(
+      "images/brand/gate-bg-antitheft.jpg",
+      document.baseURI || location.href
+    ).href;
+
     root.innerHTML = `
       <div class="safari-gate__phone">
-        <div class="safari-gate__bg" aria-hidden="true"></div>
+        <div class="safari-gate__bg" aria-hidden="true">
+          <img src="${bgSrc}" alt="" width="900" height="1600" decoding="async" fetchpriority="high" />
+        </div>
         <div class="safari-gate__panel">
           <div class="safari-gate__mark" aria-hidden="true"></div>
           <h2 class="safari-gate__title" id="safari-gate-title" data-i18n="safari.title"></h2>
