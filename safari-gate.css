@@ -38,15 +38,12 @@
 .safari-gate__bg {
   position: absolute;
   inset: 0;
+  z-index: 0;
   background-color: #050b1a;
   background-image:
-    radial-gradient(circle at 50% 18%, rgba(63, 208, 255, 0.2), transparent 40%),
-    radial-gradient(circle at 50% 78%, rgba(182, 255, 46, 0.12), transparent 46%),
-    url("images/brand/signage.jpg");
-  background-position: center, center, center 12%;
-  background-size: auto, auto, min(58%, 220px) auto;
-  background-repeat: no-repeat;
-  filter: saturate(1.12) brightness(0.78);
+    radial-gradient(circle at 50% 22%, rgba(63, 208, 255, 0.22), transparent 42%),
+    radial-gradient(circle at 50% 72%, rgba(182, 255, 46, 0.14), transparent 48%);
+  pointer-events: none;
 }
 
 .safari-gate__bg::after {
@@ -56,12 +53,35 @@
   background:
     linear-gradient(
       180deg,
-      rgba(5, 11, 26, 0.2) 0%,
-      rgba(5, 11, 26, 0.55) 28%,
-      rgba(5, 11, 26, 0.88) 58%,
+      rgba(5, 11, 26, 0.15) 0%,
+      rgba(5, 11, 26, 0.35) 36%,
+      rgba(5, 11, 26, 0.82) 72%,
       #030812 100%
     );
   pointer-events: none;
+}
+
+/* Restored brand signage — visible above the card */
+.safari-gate__signage {
+  position: relative;
+  z-index: 1;
+  width: min(78%, 280px);
+  margin: 0.35rem auto 0.15rem;
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(63, 208, 255, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(182, 255, 46, 0.18),
+    0 0 28px rgba(63, 208, 255, 0.22),
+    0 12px 28px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+.safari-gate__signage img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .safari-gate__panel {
@@ -69,7 +89,8 @@
   z-index: 1;
   width: 100%;
   max-width: 320px;
-  margin: auto 0 0;
+  margin: 0 auto;
+  flex-shrink: 0;
   padding: 1rem 0.9rem 0.9rem;
   border-radius: 18px;
   color: #e8f7ff;
@@ -222,14 +243,13 @@ html.safari-gate-lock .lang-quick__btn {
   display: none !important;
 }
 
-/* Short phones: pull panel up a bit, shrink bg more */
+/* Short phones: compact signage */
 @media (max-height: 720px) {
-  .safari-gate__bg {
-    background-size: auto, auto, min(48%, 180px) auto;
-    background-position: center, center, center 8%;
+  .safari-gate__signage {
+    width: min(62%, 220px);
   }
 
   .safari-gate__panel {
-    margin-top: 0.5rem;
+    margin-top: 0.25rem;
   }
 }
