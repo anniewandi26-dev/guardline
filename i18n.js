@@ -253,6 +253,7 @@
 
   const setLang = (lang, mode) => {
     if (!isValid(lang)) lang = DEFAULT_LANG;
+    const requested = lang;
     currentLang = lang;
     currentMode = mode === "manual" ? "manual" : "auto";
     try {
@@ -266,9 +267,13 @@
     } catch (_) {
       /* ignore */
     }
+    // Paint UI strings immediately, then refresh article/news/tools after packs load.
     applyDom(currentLang);
-    ensureContentPacks(currentLang).then(() => {
-      if (currentLang === lang) applyDom(currentLang);
+    syncSwitcherLabel();
+    ensureContentPacks(requested).then(() => {
+      if (currentLang !== requested) return;
+      applyDom(currentLang);
+      syncSwitcherLabel();
     });
   };
 
@@ -355,8 +360,12 @@
   const syncSwitcherLabel = () => {
     const select = document.querySelector("[data-lang-select]");
     if (select) {
-      const want = currentMode === "manual" ? currentLang : "__auto__";
-      if (select.value !== want) select.value = want;
+      // Show the active language in the header (not the word "Auto").
+      // Auto remains available as the first dropdown option.
+      const want = currentMode === "manual" ? currentLang : currentLang;
+      if ([...select.options].some((o) => o.value === want)) {
+        select.value = want;
+      }
       const autoOpt = select.querySelector('option[value="__auto__"]');
       if (autoOpt) autoOpt.textContent = t("lang.auto", {}, currentLang);
     }
@@ -368,17 +377,97 @@
   };
 
   const buildSwitcher = () => {
-    // No visible language picker — IP (or saved manual) decides language.
+    // Drop leftover float / sheet UIs
     document
       .querySelectorAll(
-        ".lang-switcher, .lang-switcher--float, .lang-switcher--dock, .lang-switcher--header, .lang-switcher__sheet, [data-lang-switcher], [data-lang-menu], [data-lang-btn], [data-lang-quick-bar], .lang-quick"
+        ".lang-switcher--float, .lang-switcher__sheet, [data-lang-menu], [data-lang-btn], [data-lang-quick-bar], .lang-quick, .lang-switcher--dock"
       )
       .forEach((el) => el.remove());
-    return null;
+
+    // Enter splash keeps logo-first; language still follows IP / saved manual.
+    if (document.body?.classList.contains("enter-body")) {
+      document
+        .querySelectorAll("[data-lang-switcher], .lang-switcher--header")
+        .forEach((el) => el.remove());
+      return null;
+    }
+
+    let wrap = document.querySelector("[data-lang-switcher]");
+    if (wrap) {
+      syncSwitcherLabel();
+      return wrap;
+    }
+
+    const headerInner = document.querySelector(".site-header__inner");
+    if (!headerInner) return null;
+
+    wrap = document.createElement("div");
+    wrap.className = "lang-switcher lang-switcher--header";
+    wrap.setAttribute("data-lang-switcher", "");
+
+    const label = document.createElement("label");
+    label.className = "lang-switcher__label";
+    label.setAttribute("for", "guardline-lang-select");
+    label.setAttribute("data-lang-label", "");
+    label.textContent = t("lang.label", {}, currentLang);
+
+    const select = document.createElement("select");
+    select.id = "guardline-lang-select";
+    select.className = "lang-switcher__select";
+    select.setAttribute("data-lang-select", "");
+    select.setAttribute("aria-label", t("lang.label", {}, currentLang));
+
+    const autoOpt = document.createElement("option");
+    autoOpt.value = "__auto__";
+    autoOpt.textContent = t("lang.auto", {}, currentLang);
+    select.appendChild(autoOpt);
+
+    languages.forEach((lang) => {
+      const opt = document.createElement("option");
+      opt.value = lang.code;
+      opt.textContent = lang.native;
+      select.appendChild(opt);
+    });
+
+    select.addEventListener("change", async () => {
+      if (select.value === "__auto__") {
+        try {
+          store.setItem(STORE_MODE, "auto");
+          store.removeItem(STORE_LANG);
+        } catch (_) {
+          /* ignore */
+        }
+        currentMode = "auto";
+        document.documentElement.classList.add("i18n-detecting");
+        const country = await detectCountry();
+        document.documentElement.classList.remove("i18n-detecting");
+        setLang(langFromCountry(country), "auto");
+      } else {
+        setLang(select.value, "manual");
+      }
+      syncSwitcherLabel();
+    });
+
+    wrap.appendChild(label);
+    wrap.appendChild(select);
+
+    // Place between brand and hamburger — the marked header slot.
+    const toggle = headerInner.querySelector("[data-nav-toggle]");
+    if (toggle) headerInner.insertBefore(wrap, toggle);
+    else headerInner.appendChild(wrap);
+
+    syncSwitcherLabel();
+    return wrap;
   };
 
   const remountSwitcher = () => {
+    document
+      .querySelectorAll(
+        "[data-lang-switcher],.lang-switcher__sheet,[data-lang-btn],[data-lang-menu]"
+      )
+      .forEach((el) => el.remove());
     buildSwitcher();
+    syncSwitcherLabel();
   };
 
   window.ShouhaoI18n = {
