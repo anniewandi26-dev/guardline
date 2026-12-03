@@ -1,6 +1,4 @@
 (() => {
-  const STORE_OK = "guardline_safari_ok";
-
   const ua = () => navigator.userAgent || "";
   const vendor = () => navigator.vendor || "";
 
@@ -10,11 +8,6 @@
     // iPadOS desktop UA reports as Macintosh
     return /Macintosh/i.test(s) && Number(navigator.maxTouchPoints || 0) > 1;
   };
-
-  const isAndroid = () => /Android/i.test(ua());
-
-  /** Desktop / laptop browsers (Windows, macOS Chrome/Edge/Firefox, Linux). */
-  const isDesktopBrowser = () => !isIOSFamily() && !isAndroid();
 
   /**
    * Real Apple Safari only (iPhone / iPad / Mac).
@@ -76,7 +69,7 @@
       /* ignore */
     }
 
-    // Only attempt Safari hand-off on iOS / iPadOS in-app browsers.
+    // Hand-off only works on iOS / iPadOS in-app browsers.
     if (!isIOSFamily()) return;
 
     const scheme = safariSchemeUrl();
@@ -129,21 +122,11 @@
     root.setAttribute("role", "alertdialog");
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-labelledby", "safari-gate-title");
-    const signageSrc = new URL(
-      "images/brand/signage.jpg",
-      document.baseURI || location.href
-    ).href;
 
     root.innerHTML = `
       <div class="safari-gate__phone">
-        <div class="safari-gate__bg" aria-hidden="true"></div>
-        <figure class="safari-gate__signage" aria-hidden="true">
-          <img src="${signageSrc}" alt="GuardLine" width="640" height="640" decoding="async" fetchpriority="high" />
-        </figure>
         <div class="safari-gate__panel">
-          <div class="safari-gate__mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.8H22l-5.5 4.2 2.1 6.8L12 16.8 5.4 19.8l2.1-6.8L2 8.8h7.6L12 2z"/></svg>
-          </div>
+          <div class="safari-gate__mark" aria-hidden="true"></div>
           <h2 class="safari-gate__title" id="safari-gate-title" data-i18n="safari.title"></h2>
           <ul class="safari-gate__points">
             <li data-i18n="safari.point1"></li>
@@ -157,9 +140,8 @@
 
     root.querySelector("#safari-gate-btn").addEventListener("click", (e) => {
       e.preventDefault();
+      // Never unlock non-Safari — only hand off to Safari
       tryOpenSafari();
-      markSafariOk();
-      hide();
     });
 
     root.addEventListener("click", (e) => {
@@ -192,23 +174,13 @@
     document.documentElement.classList.remove("safari-gate-lock");
   };
 
-  const markSafariOk = () => {
-    try {
-      localStorage.setItem(STORE_OK, "1");
-    } catch {
-      /* ignore */
-    }
-  };
-
   const boot = () => {
-    // Real Safari: never show gate
+    // Real Safari only — everyone else stays locked on the gate
     if (isSafariBrowser()) {
-      markSafariOk();
       hide();
       return;
     }
 
-    // All other browsers (desktop / Android / iOS in-app): show Safari hand-off
     show();
 
     if (window.ShouhaoI18n?.ready) {
