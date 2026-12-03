@@ -240,8 +240,16 @@ a:hover {
   color: #d8ffe8;
 }
 
+.lang-switcher,
+.lang-switcher--header,
+.lang-switcher--dock,
+.lang-switcher--float,
+[data-lang-switcher] {
+  display: none !important;
+}
+
 .lang-switcher {
-  display: flex;
+  display: none !important;
   align-items: center;
   margin-left: 0.75rem;
   flex-shrink: 0;
