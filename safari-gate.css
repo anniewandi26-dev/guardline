@@ -19,21 +19,20 @@
   inset: 0;
   background-color: #050b1a;
   background-image:
-    radial-gradient(circle at 50% 20%, rgba(63, 208, 255, 0.22), transparent 40%),
+    radial-gradient(circle at 50% 28%, rgba(63, 208, 255, 0.18), transparent 42%),
+    radial-gradient(circle at 50% 70%, rgba(182, 255, 46, 0.1), transparent 48%),
     url("images/brand/signage-hero.jpg");
-  background-position: center, center 20%;
-  background-size: auto, cover;
+  background-position: center, center, center 42%;
+  background-size: auto, auto, min(72vw, 300px) auto;
   background-repeat: no-repeat;
-  transform: scale(1.03);
-  filter: saturate(1.2) brightness(0.75);
+  transform: none;
+  filter: saturate(1.15) brightness(0.82);
 }
 
 @media (min-width: 900px) {
   .safari-gate__bg {
-    background-image:
-      radial-gradient(circle at 50% 20%, rgba(63, 208, 255, 0.22), transparent 40%),
-      url("images/brand/signage-hero.jpg");
-    background-position: center, center;
+    background-size: auto, auto, min(42vw, 420px) auto;
+    background-position: center, center, center 40%;
   }
 }
 
@@ -42,8 +41,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(5, 11, 26, 0.35) 0%, rgba(5, 11, 26, 0.78) 100%),
-    radial-gradient(ellipse at 50% 42%, transparent 18%, rgba(3, 8, 18, 0.45) 70%);
+    linear-gradient(180deg, rgba(5, 11, 26, 0.28) 0%, rgba(5, 11, 26, 0.72) 100%),
+    radial-gradient(ellipse at 50% 42%, transparent 22%, rgba(3, 8, 18, 0.5) 78%);
   pointer-events: none;
 }
 
