@@ -364,98 +364,17 @@
   };
 
   const buildSwitcher = () => {
-    // Drop old float / sheet UIs if any leftover in SPA / cached DOM
+    // No visible language picker — IP (or saved manual) decides language.
     document
       .querySelectorAll(
-        ".lang-switcher--float, .lang-switcher__sheet, [data-lang-menu], [data-lang-btn], [data-lang-quick-bar], .lang-quick"
+        ".lang-switcher, .lang-switcher--float, .lang-switcher--dock, .lang-switcher--header, .lang-switcher__sheet, [data-lang-switcher], [data-lang-menu], [data-lang-btn], [data-lang-quick-bar], .lang-quick"
       )
       .forEach((el) => el.remove());
-
-    // Enter splash: no language picker — IP decides language for the whole site.
-    if (document.body?.classList.contains("enter-body")) {
-      document
-        .querySelectorAll("[data-lang-switcher], .lang-switcher--dock")
-        .forEach((el) => el.remove());
-      return null;
-    }
-
-    let wrap = document.querySelector("[data-lang-switcher]");
-    if (wrap) {
-      syncSwitcherLabel();
-      return wrap;
-    }
-
-    const headerInner = document.querySelector(".site-header__inner");
-    if (!headerInner) return null;
-
-    wrap = document.createElement("div");
-    wrap.className = "lang-switcher lang-switcher--header";
-    wrap.setAttribute("data-lang-switcher", "");
-
-    const label = document.createElement("label");
-    label.className = "lang-switcher__label";
-    label.setAttribute("for", "guardline-lang-select");
-    label.setAttribute("data-lang-label", "");
-    label.textContent = t("lang.label", {}, currentLang);
-
-    const select = document.createElement("select");
-    select.id = "guardline-lang-select";
-    select.className = "lang-switcher__select";
-    select.setAttribute("data-lang-select", "");
-    select.setAttribute("aria-label", t("lang.label", {}, currentLang));
-
-    const autoOpt = document.createElement("option");
-    autoOpt.value = "__auto__";
-    autoOpt.textContent = t("lang.auto", {}, currentLang);
-    if (currentMode !== "manual") autoOpt.selected = true;
-    select.appendChild(autoOpt);
-
-    languages.forEach((lang) => {
-      const opt = document.createElement("option");
-      opt.value = lang.code;
-      opt.textContent = lang.native;
-      if (currentMode === "manual" && lang.code === currentLang) opt.selected = true;
-      select.appendChild(opt);
-    });
-    // Native select — uses OS picker on iOS/Android (most reliable tap target)
-    select.addEventListener("change", async () => {
-      if (select.value === "__auto__") {
-        try {
-          store.setItem(STORE_MODE, "auto");
-          store.removeItem(STORE_LANG);
-        } catch (_) {
-          /* ignore */
-        }
-        currentMode = "auto";
-        document.documentElement.classList.add("i18n-detecting");
-        const country = await detectCountry();
-        document.documentElement.classList.remove("i18n-detecting");
-        setLang(langFromCountry(country), "auto");
-      } else {
-        setLang(select.value, "manual");
-      }
-      syncSwitcherLabel();
-    });
-
-    wrap.appendChild(label);
-    wrap.appendChild(select);
-
-    const toggle = headerInner.querySelector("[data-nav-toggle]");
-    if (toggle) headerInner.insertBefore(wrap, toggle);
-    else headerInner.appendChild(wrap);
-
-    syncSwitcherLabel();
-    return wrap;
+    return null;
   };
 
   const remountSwitcher = () => {
-    document
-      .querySelectorAll(
-        "[data-lang-switcher],[data-lang-quick-bar],.lang-switcher__sheet,[data-lang-btn],[data-lang-menu]"
-      )
-      .forEach((el) => el.remove());
     buildSwitcher();
-    syncSwitcherLabel();
   };
 
   window.ShouhaoI18n = {
